@@ -1,0 +1,161 @@
+/* Auto generate code */
+
+digraph G {
+bgcolor="#fbecff";
+forcelabels=true;
+ordering=out;
+nodesep=1.;
+ranksep=1.;
+node [fontsize=12, shape=box, style="filled, rounded", color="#4a3056", fontname="DejaVu Sans"];
+edge [labelfloat=false];
+
+n0000017F180D4750 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4750</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>princess</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D43D0</td>
+  <td><b>RIGHT:</b> 0000017F180D4550</td>
+</tr>
+</table>>];
+n0000017F180D43D0 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D43D0</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>blond</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D4610</td>
+  <td><b>RIGHT:</b> 0000017F180D42D0</td>
+</tr>
+</table>>];
+n0000017F180D4610 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4610</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>long hear</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D4890</td>
+  <td><b>RIGHT:</b> 0000017F180D4490</td>
+</tr>
+</table>>];
+n0000017F180D4890 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4890</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Rapunzel</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D4490 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4490</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Cenderella</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D4610 -> n0000017F180D4890 [label = "yes"];
+n0000017F180D4610 -> n0000017F180D4490 [label = "no"];
+n0000017F180D42D0 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D42D0</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>red hear</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D4430</td>
+  <td><b>RIGHT:</b> 0000017F180D4570</td>
+</tr>
+</table>>];
+n0000017F180D4430 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4430</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Mirida</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D4570 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4570</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Moana</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D42D0 -> n0000017F180D4430 [label = "yes"];
+n0000017F180D42D0 -> n0000017F180D4570 [label = "no"];
+n0000017F180D43D0 -> n0000017F180D4610 [label = "yes"];
+n0000017F180D43D0 -> n0000017F180D42D0 [label = "no"];
+n0000017F180D4550 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4550</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>animal</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D4450</td>
+  <td><b>RIGHT:</b> 0000017F180D4110</td>
+</tr>
+</table>>];
+n0000017F180D4450 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4450</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>boar</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D4870</td>
+  <td><b>RIGHT:</b> 0000017F180D42F0</td>
+</tr>
+</table>>];
+n0000017F180D4870 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4870</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Pumba</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D42F0 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D42F0</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Meerkat</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000017F180D4470</td>
+  <td><b>RIGHT:</b> 0000017F180D4790</td>
+</tr>
+</table>>];
+n0000017F180D4470 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4470</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Timon</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D4790 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4790</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Lion King</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D42F0 -> n0000017F180D4470 [label = "yes"];
+n0000017F180D42F0 -> n0000017F180D4790 [label = "no"];
+n0000017F180D4450 -> n0000017F180D4870 [label = "yes"];
+n0000017F180D4450 -> n0000017F180D42F0 [label = "no"];
+n0000017F180D4110 [fillcolor="#a094ef", label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="4">
+<tr>  <td colspan="2" border="1" sides="b">0000017F180D4110</td>
+</tr>
+<tr>  <td colspan="2" border="1" sides="b"><b>Aladin</b></td>
+</tr>
+<tr>  <td border="1" sides="r"><b>LEFT:</b> 0000000000000000</td>
+  <td><b>RIGHT:</b> 0000000000000000</td>
+</tr>
+</table>>];
+n0000017F180D4550 -> n0000017F180D4450 [label = "yes"];
+n0000017F180D4550 -> n0000017F180D4110 [label = "no"];
+n0000017F180D4750 -> n0000017F180D43D0 [label = "yes"];
+n0000017F180D4750 -> n0000017F180D4550 [label = "no"];
+}

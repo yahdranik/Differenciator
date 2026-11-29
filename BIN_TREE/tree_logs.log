@@ -1,0 +1,102 @@
+Dump was summoned in
+      file: == AKINATOR_GAME/GAME_APP/app_main.cpp ==
+      function: == main ==
+      line: == 57 ==
+
+Current parametres:
+====== struct TREE_T ======
+       list: [000000185BDFFCD8]    
+       root: [0000017F180D4750]    
+
+
+===== DATA =====
+node [ 0000017F180D4750 ]
+value: princess
+left node [ 0000017F180D43D0 ]
+right node [ 0000017F180D4550 ]
+
+
+node [ 0000017F180D43D0 ]
+value: blond
+left node [ 0000017F180D4610 ]
+right node [ 0000017F180D42D0 ]
+
+
+node [ 0000017F180D4610 ]
+value: long hear
+left node [ 0000017F180D4890 ]
+right node [ 0000017F180D4490 ]
+
+
+node [ 0000017F180D4890 ]
+value: Rapunzel
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D4490 ]
+value: Cenderella
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D42D0 ]
+value: red hear
+left node [ 0000017F180D4430 ]
+right node [ 0000017F180D4570 ]
+
+
+node [ 0000017F180D4430 ]
+value: Mirida
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D4570 ]
+value: Moana
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D4550 ]
+value: animal
+left node [ 0000017F180D4450 ]
+right node [ 0000017F180D4110 ]
+
+
+node [ 0000017F180D4450 ]
+value: boar
+left node [ 0000017F180D4870 ]
+right node [ 0000017F180D42F0 ]
+
+
+node [ 0000017F180D4870 ]
+value: Pumba
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D42F0 ]
+value: Meerkat
+left node [ 0000017F180D4470 ]
+right node [ 0000017F180D4790 ]
+
+
+node [ 0000017F180D4470 ]
+value: Timon
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D4790 ]
+value: Lion King
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
+node [ 0000017F180D4110 ]
+value: Aladin
+left node [ 0000000000000000 ]
+right node [ 0000000000000000 ]
+
+
