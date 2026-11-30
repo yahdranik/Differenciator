@@ -1,29 +1,81 @@
 #include "../HEADERS/Tree_Fill_Ops.h"
 
+
+tree_error_t create_node_from_string(tree_t* tree, node_t** node, const char* str)
+{
+    if (tree == NULL || node == NULL || str == NULL)
+    {
+        return TREE_ERROR;
+    }
+
+    char* end = NULL;
+    double num = strtod(str, &end);
+
+    if (end != str && *end == '\0')
+    {
+        return node_create_num(tree, node, num);
+    }
+
+    if (strcmp(str, "+") == 0)
+    {
+        return node_create_oper(tree, node, NODE_ADD);
+    }
+
+    if (strcmp(str, "/") == 0)
+    {
+        return node_create_oper(tree, node, NODE_DIV);
+    }
+
+    if (strcmp(str, "*") == 0)
+    {
+        return node_create_oper(tree, node, NODE_MUL);
+    }
+
+    if (strcmp(str, "-") == 0)
+    {
+        return node_create_oper(tree, node, NODE_SUB);
+    }
+
+    if (strcmp(str, "^") == 0)
+    {
+        return node_create_oper(tree, node, NODE_DEG);
+    }
+
+    return node_create_var(tree, node, str);
+}
+
+
 ssize_t get_file_size(const char* NAME)
 {
     struct stat file_info = {};
-    stat(NAME, &file_info);
+
+    if (stat(NAME, &file_info) != 0)
+    {
+        perror("File size unavailable\n");
+        return UNVALIBLE_FILE_SIZE;
+    }
+
     ssize_t size_of_file = file_info.st_size;
 
-    if (size_of_file == -1 || size_of_file == 0)
+    if (size_of_file <= 0)
     {
-        perror("Size unvalible\n");
+        perror("File size unavailable\n");
         return UNVALIBLE_FILE_SIZE;
     }
 
     return size_of_file;
 }
 
+
 tree_error_t read_from_file(FILE* file, tree_t* tree, char** buffer, const char* file_name)
 {
     if (tree == NULL) return TREE_ERROR;
 
-    if (file == NULL)
+    if (file == NULL || buffer == NULL || file_name == NULL)
     {
-        #ifdef DEBUG 
+        #ifdef DEBUG
         tree->error |= TREE_FILE_NOT_OPEN;
-        #endif 
+        #endif
 
         return TREE_ERROR;
     }
@@ -32,9 +84,9 @@ tree_error_t read_from_file(FILE* file, tree_t* tree, char** buffer, const char*
 
     if (file_size == UNVALIBLE_FILE_SIZE)
     {
-        #ifdef DEBUG 
+        #ifdef DEBUG
         tree->error |= TREE_UNVALIBLE_FILE_SIZE;
-        #endif 
+        #endif
 
         return TREE_ERROR;
     }
@@ -45,29 +97,33 @@ tree_error_t read_from_file(FILE* file, tree_t* tree, char** buffer, const char*
     {
         #ifdef DEBUG
         tree->error |= TREE_NOT_MEMORY;
-        #endif 
+        #endif
 
         return TREE_ERROR;
     }
 
     size_t elem_reads = fread(*buffer, sizeof(char), (size_t) file_size, file);
 
-    if (elem_reads == 0)
+    if (elem_reads != (size_t) file_size)
     {
         #ifdef DEBUG
         tree->error |= TREE_FILE_READ_FAILING;
-        #endif 
+        #endif
 
         free(*buffer);
+        *buffer = NULL;
+
         return TREE_ERROR;
     }
 
     return TREE_SUCCESS;
 }
 
+
 tree_error_t fill_tree(FILE* file, tree_t* tree, const char* file_name)
 {
     if (tree == NULL) return TREE_ERROR;
+
     if (file == NULL)
     {
         #ifdef DEBUG
@@ -77,7 +133,8 @@ tree_error_t fill_tree(FILE* file, tree_t* tree, const char* file_name)
         return TREE_ERROR;
     }
 
-    char* buffer = {};
+    char* buffer = NULL;
+
     tree_error_t res_of_read = read_from_file(file, tree, &buffer, file_name);
 
     if (res_of_read == TREE_ERROR)
@@ -85,7 +142,7 @@ tree_error_t fill_tree(FILE* file, tree_t* tree, const char* file_name)
         return TREE_ERROR;
     }
 
-    char* position = (char*) buffer;
+    char* position = buffer;
 
     tree_error_t res_of_fill = pref_read_node(tree, &tree->root, &position);
 
@@ -103,16 +160,17 @@ tree_error_t fill_tree(FILE* file, tree_t* tree, const char* file_name)
         }
     }
 
-    FREE_MASS(buffer);
+    free(buffer);
 
     if (res_of_fill == TREE_ERROR)
     {
-        tree_destroy(tree, destroy_string_value);
+        tree_destroy(tree);
         return TREE_ERROR;
     }
 
     return TREE_SUCCESS;
 }
+
 
 void skip_spaces(char** position)
 {
@@ -122,8 +180,14 @@ void skip_spaces(char** position)
     }
 }
 
-tree_error_t expect_char(tree_t* tree, char** position, char expected)
+
+tree_error_t pref_expect_char(tree_t* tree, char** position, char expected)
 {
+    if (tree == NULL || position == NULL || *position == NULL)
+    {
+        return TREE_ERROR;
+    }
+
     skip_spaces(position);
 
     if (**position != expected)
@@ -136,26 +200,35 @@ tree_error_t expect_char(tree_t* tree, char** position, char expected)
     }
 
     (*position)++;
+
     return TREE_SUCCESS;
 }
 
+
 tree_error_t read_string(tree_t* tree, char** position, char** read_str)
 {
-    if (expect_char(tree, position, '"') == TREE_ERROR)
+    if (tree == NULL || position == NULL || *position == NULL || read_str == NULL)
+    {
         return TREE_ERROR;
+    }
+
+    if (pref_expect_char(tree, position, '"') == TREE_ERROR)
+    {
+        return TREE_ERROR;
+    }
 
     char* end = strchr(*position, '"');
-    
-    if (end == NULL || end == *position) 
+
+    if (end == NULL || end == *position)
     {
         #ifdef DEBUG
         tree->error |= FILE_TREE_SYNTAX_ERROR;
-        #endif 
+        #endif
 
         return TREE_ERROR;
     }
 
-    size_t len = (size_t)(end - *position);
+    size_t len = (size_t) (end - *position);
 
     char* str = (char*) calloc(len + 1, sizeof(char));
 
@@ -163,17 +236,19 @@ tree_error_t read_string(tree_t* tree, char** position, char** read_str)
     {
         #ifdef DEBUG
         tree->error |= TREE_NOT_MEMORY;
-         #endif
+        #endif
 
         return TREE_ERROR;
     }
 
     memcpy(str, *position, len);
+
     *position = end + 1;
     *read_str = str;
 
     return TREE_SUCCESS;
 }
+
 
 tree_error_t pref_read_node(tree_t* tree, node_t** node, char** position)
 {
@@ -182,18 +257,24 @@ tree_error_t pref_read_node(tree_t* tree, node_t** node, char** position)
         return TREE_ERROR;
     }
 
-    if (expect_char(tree, position, '(') == TREE_ERROR)
+    if (pref_expect_char(tree, position, '(') == TREE_ERROR)
     {
         return TREE_ERROR;
     }
 
     char* str = NULL;
-    if (read_string(tree, position, &str) == TREE_ERROR)
-        return TREE_ERROR;
 
-    if (node_create(tree, node, str) == TREE_ERROR)
+    if (read_string(tree, position, &str) == TREE_ERROR)
     {
-        free(str);    
+        return TREE_ERROR;
+    }
+
+    tree_error_t res_create_node = create_node_from_string(tree, node, str);
+
+    free(str);
+
+    if (res_create_node == TREE_ERROR)
+    {
         return TREE_ERROR;
     }
 
@@ -205,7 +286,7 @@ tree_error_t pref_read_node(tree_t* tree, node_t** node, char** position)
         return TREE_SUCCESS;
     }
 
-    tree_error_t res_read_left = pref_read_node(tree, &(*node)->left,  position);
+    tree_error_t res_read_left = pref_read_node(tree, &(*node)->left, position);
 
     if (res_read_left == TREE_ERROR)
     {
@@ -219,60 +300,7 @@ tree_error_t pref_read_node(tree_t* tree, node_t** node, char** position)
         return TREE_ERROR;
     }
 
-    tree_error_t res_exp_last_symbol = expect_char(tree, position, ')');
+    tree_error_t res_exp_last_symbol = pref_expect_char(tree, position, ')');
 
     return res_exp_last_symbol;
-}
-
-tree_error_t inf_read_node(tree_t* tree, node_t** node, char** position)
-{
-    if (tree == NULL || node == NULL || position == NULL || *position == NULL)
-    {
-        return TREE_ERROR;
-    }
-
-    if (expect_char(tree, position, '(') == TREE_ERROR)
-    {
-        return TREE_ERROR;
-    }
-
-    skip_spaces(position);
-
-    if (**(position++) != '(')
-    {
-        char* str = NULL;
-
-        if (read_string(tree, position, &str) == TREE_ERROR)
-        {
-            return TREE_ERROR;
-        }
-        if (node_create(tree, node, str) == TREE_ERROR)
-        {
-            return TREE_ERROR;
-        }
-    }
-    
-    if (expect_char(tree, position, ')') == TREE_ERROR)
-    {
-        return TREE_ERROR;
-    }
-
-    tree_error_t res_read_left = inf_read_node(tree, &(*node)->left,  position);
-
-    if (res_read_left == TREE_ERROR)
-    {
-        return TREE_ERROR;
-    }
-
-    tree_error_t res_read_right = inf_read_node(tree, &(*node)->right, position);
-
-    if (res_read_right == TREE_ERROR)
-    {
-        return TREE_ERROR;
-    }
-
-    tree_error_t res_exp_last_symbol = expect_char(tree, position, ')');
-
-    return res_exp_last_symbol;
-
 }

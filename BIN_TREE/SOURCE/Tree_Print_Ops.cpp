@@ -1,21 +1,138 @@
+
 #include "../HEADERS/Tree_Print_Ops.h"
 
-static int counter_dumps = 0;
+int counter_dumps = 0;
 
-tree_error_t print_tree(FILE* file, tree_t* tree, tree_print_node_value printer)
+const char* get_oper_string(node_ops oper)
 {
+    switch (oper)
+    {
+        case NODE_ADD:
+            return "+";
+
+        case NODE_DIV:
+            return "/";
+
+        case NODE_MUL:
+            return "*";
+
+        case NODE_SUB:
+            return "-";
+
+        case NODE_DEG:
+            return "^";
+
+        default:
+            return NULL;
+    }
+}
+
+tree_error_t print_node_value(FILE* file, const node_t* node)
+{
+    if (file == NULL || node == NULL)
+    {
+        return TREE_ERROR;
+    }
+
+    switch (node->type)
+    {
+        case NODE_NUM:
+            fprintf(file, "\"%.17g\"", node->value.num);
+            break;
+
+        case NODE_VAR:
+            if (node->value.str == NULL)
+            {
+                return TREE_ERROR;
+            }
+
+            fprintf(file, "\"%s\"", node->value.str);
+            break;
+
+        case NODE_OPER:
+        {
+            const char* oper = get_oper_string(node->value.oper);
+
+            if (oper == NULL)
+            {
+                return TREE_ERROR;
+            }
+
+            fprintf(file, "\"%s\"", oper);
+            break;
+        }
+
+        default:
+            return TREE_ERROR;
+    }
+
+    return TREE_SUCCESS;
+}
+
+void print_node_value_dot(FILE* file, const node_t* node)
+{
+    if (file == NULL || node == NULL)
+    {
+        return;
+    }
+
+    switch (node->type)
+    {
+        case NODE_NUM:
+            fprintf(file, "%.17g", node->value.num);
+            break;
+
+        case NODE_VAR:
+            fprintf(file, "%s", node->value.str);
+            break;
+
+        case NODE_OPER:
+        {
+            const char* oper = get_oper_string(node->value.oper);
+
+            if (oper != NULL)
+            {
+                fprintf(file, "%s", oper);
+            }
+
+            break;
+        }
+
+        default:
+            fprintf(file, "UNKNOWN");
+            break;
+    }
+}
+
+tree_error_t print_tree(FILE* file, tree_t* tree)
+{
+    if (tree == NULL)
+    {
+        return TREE_ERROR;
+    }
+
     if (file == NULL)
     {
         #ifdef DEBUG
         tree->error |= TREE_FILE_NOT_OPEN;
-        #endif 
+        #endif
 
         printf("File don`t open\n");
         return TREE_ERROR;
     }
 
+    if (tree->root == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NODE_NULL_ADRESS;
+        #endif
+
+        return TREE_ERROR;
+    }
+
     size_t deep = 0;
-    tree_error_t res_print_nodes = print_node(file, tree, tree->root, deep, printer);
+
+    tree_error_t res_print_nodes = print_node(file, tree, tree->root, deep);
 
     if (res_print_nodes == TREE_ERROR)
     {
@@ -25,15 +142,18 @@ tree_error_t print_tree(FILE* file, tree_t* tree, tree_print_node_value printer)
     return TREE_SUCCESS;
 }
 
-tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t deep, tree_print_node_value printer)
+tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t deep)
 {
-    if (tree == NULL) return TREE_ERROR;
+    if (tree == NULL)
+    {
+        return TREE_ERROR;
+    }
 
-    if (node == NULL) 
+    if (node == NULL)
     {
         #ifdef DEBUG
         tree->error |= TREE_NODE_NULL_ADRESS;
-        #endif  
+        #endif
 
         return TREE_ERROR;
     }
@@ -42,38 +162,40 @@ tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t dee
     {
         #ifdef DEBUG
         tree->error |= TREE_FILE_NOT_OPEN;
-        printf("File don`t open\n");
-        #endif  
+        #endif
 
         return TREE_ERROR;
     }
 
-    // if ((node->left == NULL && node->right != NULL) || (node->right == NULL && node->left != NULL))
-    // {
-    //     #ifdef DEBUG
-    //     tree->error |= TREE_INCORRECT_NODE;
-    //     #endif
+    if ((node->left == NULL && node->right != NULL) ||
+        (node->right == NULL && node->left != NULL))
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_INCORRECT_NODE;
+        #endif
 
-    //     return TREE_ERROR;
-    // }
+        return TREE_ERROR;
+    }
 
     fprintf(file, "%*s(", (int) deep, " ");
-    tree_error_t res_printer = printer(file, node->value);
-    fprintf(file, "\n");
 
-    if (res_printer == TREE_ERROR)
+    tree_error_t res_print_value = print_node_value(file, node);
+
+    if (res_print_value == TREE_ERROR)
     {
         return TREE_ERROR;
     }
+
+    fprintf(file, "\n");
 
     if (node->left == NULL && node->right == NULL)
     {
         fprintf(file, "%*s)\n", (int) deep, " ");
         return TREE_SUCCESS;
     }
- 
-    tree_error_t res_print_left = print_node(file, tree, node->left, deep + 4, printer);
-    tree_error_t res_print_right = print_node(file, tree, node->right, deep + 4, printer);
+
+    tree_error_t res_print_left = print_node(file, tree, node->left, deep + 4);
+    tree_error_t res_print_right = print_node(file, tree, node->right, deep + 4);
 
     if (res_print_left == TREE_ERROR || res_print_right == TREE_ERROR)
     {
@@ -85,37 +207,31 @@ tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t dee
     return TREE_SUCCESS;
 }
 
-tree_error_t print_str(FILE* file, const void* value)
-{
-    if (value == NULL || file == NULL) 
-    {
-        return TREE_ERROR;
-    }
-
-    const char* str = (const char*) value;
-    fprintf(file, "\"%s\"", str);
-
-    return TREE_SUCCESS;
-}
+// DEBUG DUMP -------------------------------------------------
 
 #ifdef DEBUG
+
 void create_nodes_dot_file(FILE* dot, const node_t* node)
 {
-    if (node == NULL) return;
-    
+    if (dot == NULL || node == NULL)
+    {
+        return;
+    }
+
     fprintf(dot, "n%p [fillcolor=\"#a094ef\", label=<<table border=\"0\" cellborder=\"0\" cellspacing=\"0\" cellpadding=\"4\">\n"
                  "<tr>"
                  "  <td colspan=\"2\" border=\"1\" sides=\"b\">%p</td>\n"
                  "</tr>\n"
                  "<tr>"
-                 "  <td colspan=\"2\" border=\"1\" sides=\"b\"><b>%s</b></td>\n"
+                 "  <td colspan=\"2\" border=\"1\" sides=\"b\"><b>", node, node);
+    print_node_value_dot(dot, node);
+    fprintf(dot, "</b></td>\n"
                  "</tr>\n"
                  "<tr>"
                  "  <td border=\"1\" sides=\"r\"><b>LEFT:</b> %p</td>\n"
                  "  <td><b>RIGHT:</b> %p</td>\n"
                  "</tr>\n"
-                 "</table>>];\n", 
-                 node, node, (char*) node->value, node->left, node->right);
+                 "</table>>];\n", node->left, node->right);
 
     if (node->left == NULL && node->right == NULL)
     {
@@ -131,6 +247,11 @@ void create_nodes_dot_file(FILE* dot, const node_t* node)
 
 void create_tree_dot_file(FILE* dot, const tree_t* tree)
 {
+    if (dot == NULL || tree == NULL)
+    {
+        return;
+    }
+
     fprintf(dot, "/* Auto generate code */\n\n");
     fprintf(dot, "digraph G {\n");
     fprintf(dot, "bgcolor=\"#fbecff\";\n"
@@ -146,85 +267,98 @@ void create_tree_dot_file(FILE* dot, const tree_t* tree)
     fprintf(dot, "}\n");
 }
 
+void print_nodes_into_logs(FILE* log, const node_t* node)
+{
+    if (log == NULL || node == NULL)
+    {
+        return;
+    }
+
+    fprintf(log, "node [ %p ]\n"
+                 "value: ", node);
+
+    print_node_value_dot(log, node);
+
+    fprintf(log, "\n"
+                 "left node [ %p ]\n"
+                 "right node [ %p ]\n\n\n", node->left, node->right);
+
+    print_nodes_into_logs(log, node->left);
+    print_nodes_into_logs(log, node->right);
+}
+
 void tree_dump(FILE* html, const tree_t* tree, const char* file_name, const char* func_name, int line)
 {
+    if (html == NULL || tree == NULL)
+    {
+        return;
+    }
+
     FILE* log = fopen(LOG_FILE, "w");
-    // PRINT_LIST_ERROR((int) list->error);
-    // list_logger(log, list->error);
+    if (log == NULL)
+    {
+        return;
+    }
 
-    fprintf(log,"Dump was summoned in\n"
-                "      file: == %s ==\n"       
-                "      function: == %s ==\n"      
-                "      line: == %d ==\n", 
-            file_name, func_name, line);
+    fprintf(log, "Dump was summoned in\n"
+                 "      file: == %s ==\n"
+                 "      function: == %s ==\n"
+                 "      line: == %d ==\n",
+                 file_name, func_name, line);
+
     fflush(log);
-    fprintf(log,"\nCurrent parametres:\n");
+    fprintf(log, "\nCurrent parametres:\n");
+    fprintf(log, "====== struct TREE_T ======\n"
+                 "       tree: [%p]\n"
+                 "       root: [%p]\n\n\n",
+                 tree, tree->root);
 
-    fprintf(log,"====== struct TREE_T ======\n"
-                "       list: [%p]    \n"
-                "       root: [%p]    \n\n\n",
-                tree, tree->root);
     fprintf(log, "===== DATA =====\n");
 
-// PRINT DATA -----------------------------------------------------------------------
+// PRINT DATA -------------------------------------------------
 
     print_nodes_into_logs(log, tree->root);
 
-// GRAPHIC DUMP ---------------------------------------------------------------------
+// GRAPHIC DUMP -----------------------------------------------
 
     FILE* dot = fopen(DOT_FILE, "w");
-    create_tree_dot_file(dot, tree);
-    fclose(dot);
+
+    if (dot != NULL)
+    {
+        create_tree_dot_file(dot, tree);
+        fclose(dot);
+    }
 
     char file_name_listing[1000] = {};
     char script[1030] = {};
-    
-    snprintf(file_name_listing, 1000, "report/tree%d.png",  counter_dumps);
-    snprintf(script, 1030, "dot -Tpng " DOT_FILE " -o BIN_TREE/%s", file_name_listing);
 
+    snprintf(file_name_listing, sizeof(file_name_listing), "report/tree%d.png", counter_dumps);
+    snprintf(script, sizeof(script), "dot -Tpng " DOT_FILE " -o BIN_TREE/%s", file_name_listing);
     system(script);
 
-// HTML --------------------------------------------------------------------------------------
+// HTML -------------------------------------------------------
 
     fflush(log);
 
     FILE* text_file = fopen(LOG_FILE, "r");
+
     fprintf(html, "<img src=\"%s\" width=\"50%%\" alt=\"Dump %d\">\n", file_name_listing, counter_dumps);
     fprintf(html, "<pre>\n");
 
-    int c = 0;
-
-    while ((c = fgetc(text_file)) != EOF)
+    if (text_file != NULL)
     {
-        fprintf(html, "%c", c);
+        int c = 0;
+        while ((c = fgetc(text_file)) != EOF)
+        {
+            fprintf(html, "%c", c);
+        }
+
+        fclose(text_file);
     }
 
     fprintf(html, "</pre>\n");
-
-    fclose(text_file);
     fclose(log);
-
     counter_dumps++;
 }
 
-void print_nodes_into_logs(FILE* log, node_t* node)
-{
-    if (node == NULL) return;
-
-    fprintf(log, "node [ %p ]\n"
-                 "value: %s\n"
-                 "left node [ %p ]\n"
-                 "right node [ %p ]\n\n\n",
-                node, (char*) node->value, node->left, node->right);
-
-    if (node->left != NULL && node->right != NULL)
-    {
-        print_nodes_into_logs(log, node->left);
-        print_nodes_into_logs(log, node->right);
-    }
-
-    return;
-}
-
 #endif
-

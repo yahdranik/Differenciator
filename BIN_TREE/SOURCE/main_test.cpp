@@ -9,17 +9,28 @@ int main()
 
     FILE* out_file_tree = fopen(OUTPUT_TEST_FILE, "w");
     tree_t tree = {};
-
-    tree_init(&tree);
-    fill_tree(file_tree, &tree, INPUT_TEST_FILE);
-
-    print_tree(out_file_tree, &tree, print_str);
     
+    if (tree_init(&tree) == TREE_ERROR)
+    {
+        printf("Init failed\n");
+        return -1;
+    }    
+    if (fill_tree(file_tree, &tree, INPUT_TEST_FILE) == TREE_ERROR)
+    {
+        printf("Filling failed\n");
+        return -1;
+    }
+    if (print_tree(out_file_tree, &tree) == TREE_ERROR)
+    {
+        printf("Print failed\n");
+        return -1;
+    }
+
     FILE* html = fopen(HTML_FILE, "w");
     TREE_DUMP(html, &tree);
     fclose(html);
 
-    tree_destroy(&tree, destroy_string_value);
+    tree_destroy(&tree);
     
     fclose(file_tree);
     fclose(out_file_tree);

@@ -1,8 +1,18 @@
 #include <stdio.h>
 
-enum diff_error_t 
+enum dif_error_t 
 {
-    DIFF_SUCCESS = 0,
-    DIFF_ERROR   = 1
+    DIF_SUCCESS = 0,
+    DIF_ERROR   = 1
 };
+
+enum dif_error_codes
+{
+    DIF_OK                   = 0,
+    TREE_INCORRECT_NODE_TYPE = 1<<1,
+    DIF_NODE_NOT_CREATE      = 1<<2,
+    DIF_INCORRECT_OPER       = 1<<3
+};
+
+// DSL -------------------------------------------------
 

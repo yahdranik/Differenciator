@@ -32,7 +32,13 @@ enum node_ops
 struct node_t
 {
     node_type type;
-    elem_t value;
+    
+    union
+    {
+        double num;
+        char* str;
+        enum node_ops oper;
+    } value;
 
     node_t* left;
     node_t* right;

@@ -1,5 +1,22 @@
 #include "../HEADERS/Tree_Init_Ops.h"
 
+
+static char* copy_string(const char* source)
+{
+    if (source == NULL) return NULL;
+
+    size_t len = strlen(source);
+
+    char* copy = (char*) calloc(len + 1, sizeof(char));
+
+    if (copy == NULL) return NULL;
+
+    memcpy(copy, source, len);
+
+    return copy;
+}
+
+
 tree_error_t tree_init(tree_t* tree)
 {
     if (tree == NULL) return TREE_ERROR;
@@ -13,40 +30,11 @@ tree_error_t tree_init(tree_t* tree)
     return TREE_SUCCESS;
 }
 
-tree_error_t node_create(tree_t* tree, node_t** node, void* value)
+
+tree_error_t node_init_num(tree_t* tree, node_t* node, double value)
 {
     if (tree == NULL) return TREE_ERROR;
 
-    if (node == NULL )
-    {
-        #ifdef DEBUG 
-        tree->error |= TREE_NODE_NULL_ADRESS;
-        #endif 
-
-        return TREE_ERROR;
-    }
-
-    *node  = (node_t*) calloc(1, sizeof(node_t));
-    
-    if ((*node) == NULL)
-    {
-        #ifdef DEBUG
-        tree->error |= TREE_NOT_MEMORY;
-        #endif 
-
-        return TREE_ERROR;
-    }
-
-    tree_error_t res_init_node = node_init(tree, *node, value);
-
-    if (res_init_node == TREE_ERROR) return TREE_ERROR;
-
-    return TREE_SUCCESS;
-}
-
-tree_error_t node_init(tree_t* tree, node_t* node, void* value)
-{
-    if (tree == NULL) return TREE_ERROR;
     if (node == NULL)
     {
         #ifdef DEBUG
@@ -56,16 +44,53 @@ tree_error_t node_init(tree_t* tree, node_t* node, void* value)
         return TREE_ERROR;
     }
 
-    node->value = value;
+    node->type = NODE_NUM;
+    node->value.num = value;
+
     node->left  = NULL;
     node->right = NULL;
 
     return TREE_SUCCESS;
 }
 
-tree_error_t node_destroy(tree_t* tree, node_t** node, tree_destroy_node_value destroyer)
+
+tree_error_t node_init_var(tree_t* tree, node_t* node, const char* value)
 {
     if (tree == NULL) return TREE_ERROR;
+
+    if (node == NULL || value == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NULL_VALUE_ADRESS;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    node->value.str = copy_string(value);
+
+    if (node->value.str == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NOT_MEMORY;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    node->type = NODE_VAR;
+
+    node->left  = NULL;
+    node->right = NULL;
+
+    return TREE_SUCCESS;
+}
+
+
+tree_error_t node_init_oper(tree_t* tree, node_t* node, node_ops value)
+{
+    if (tree == NULL) return TREE_ERROR;
+
     if (node == NULL)
     {
         #ifdef DEBUG
@@ -75,24 +100,157 @@ tree_error_t node_destroy(tree_t* tree, node_t** node, tree_destroy_node_value d
         return TREE_ERROR;
     }
 
-    if (destroyer == NULL)
+    node->type = NODE_OPER;
+    node->value.oper = value;
+
+    node->left  = NULL;
+    node->right = NULL;
+
+    return TREE_SUCCESS;
+}
+
+
+tree_error_t node_create_num(tree_t* tree, node_t** node, double value)
+{
+    if (tree == NULL) return TREE_ERROR;
+
+    if (node == NULL)
     {
         #ifdef DEBUG
-        tree->error |= TREE_NULL_FUNC_DEST;
+        tree->error |= TREE_NODE_NULL_ADRESS;
         #endif
+
         return TREE_ERROR;
     }
 
-    if (*node ==  NULL)
+    *node = (node_t*) calloc(1, sizeof(node_t));
+
+    if (*node == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NOT_MEMORY;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    tree_error_t res_init_node = node_init_num(tree, *node, value);
+
+    if (res_init_node == TREE_ERROR)
+    {
+        free(*node);
+        *node = NULL;
+
+        return TREE_ERROR;
+    }
+
+    return TREE_SUCCESS;
+}
+
+
+tree_error_t node_create_var(tree_t* tree, node_t** node, const char* value)
+{
+    if (tree == NULL) return TREE_ERROR;
+
+    if (node == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NODE_NULL_ADRESS;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    *node = (node_t*) calloc(1, sizeof(node_t));
+
+    if (*node == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NOT_MEMORY;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    tree_error_t res_init_node = node_init_var(tree, *node, value);
+
+    if (res_init_node == TREE_ERROR)
+    {
+        free(*node);
+        *node = NULL;
+
+        return TREE_ERROR;
+    }
+
+    return TREE_SUCCESS;
+}
+
+
+tree_error_t node_create_oper(tree_t* tree, node_t** node, node_ops value)
+{
+    if (tree == NULL) return TREE_ERROR;
+
+    if (node == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NODE_NULL_ADRESS;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    *node = (node_t*) calloc(1, sizeof(node_t));
+
+    if (*node == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NOT_MEMORY;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    tree_error_t res_init_node = node_init_oper(tree, *node, value);
+
+    if (res_init_node == TREE_ERROR)
+    {
+        free(*node);
+        *node = NULL;
+
+        return TREE_ERROR;
+    }
+
+    return TREE_SUCCESS;
+}
+
+
+tree_error_t node_destroy(tree_t* tree, node_t** node)
+{
+    if (tree == NULL) return TREE_ERROR;
+
+    if (node == NULL)
+    {
+        #ifdef DEBUG
+        tree->error |= TREE_NODE_NULL_ADRESS;
+        #endif
+
+        return TREE_ERROR;
+    }
+
+    if (*node == NULL)
     {
         return TREE_SUCCESS;
     }
 
-    tree_error_t res_left_destroy = node_destroy(tree, &(*node)->left, destroyer);
-    tree_error_t res_right_destroy = node_destroy(tree, &(*node)->right, destroyer);
+    tree_error_t res_left_destroy = node_destroy(tree, &(*node)->left);
+    tree_error_t res_right_destroy = node_destroy(tree, &(*node)->right);
 
-    destroyer((*node)->value); // обработку
-    (*node)->value = NULL;
+    if ((*node)->type == NODE_VAR)
+    {
+        free((*node)->value.str);
+        (*node)->value.str = NULL;
+    }
+
     free(*node);
     *node = NULL;
 
@@ -104,26 +262,12 @@ tree_error_t node_destroy(tree_t* tree, node_t** node, tree_destroy_node_value d
     return TREE_SUCCESS;
 }
 
-tree_error_t destroy_string_value(void* value)
+
+tree_error_t tree_destroy(tree_t* tree)
 {
-    if (value == NULL) 
-    {
-        return TREE_ERROR;
-    }
+    if (tree == NULL) return TREE_ERROR;
 
-    char* buf = (char*) value;
-    memset(buf, 0, strlen(buf));
-    free(value);
-
-    return TREE_SUCCESS;
-}
-
-tree_error_t tree_destroy(tree_t* tree, tree_destroy_node_value destroyer)
-{
-    if (tree == NULL)
-        return TREE_ERROR;
-
-    tree_error_t res_root_dest = node_destroy(tree, &tree->root, destroyer);
+    tree_error_t res_root_dest = node_destroy(tree, &tree->root);
 
     if (res_root_dest == TREE_ERROR) return TREE_ERROR;
 
