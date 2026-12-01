@@ -9,6 +9,7 @@
 #define DEBUG
 
 const size_t MAX_FILE_SIZE = 1024;
+const size_t COUNT_DIF_COMANDS = 5;
 
 typedef uint32_t error_flags_t;
 typedef void* elem_t;
@@ -22,11 +23,11 @@ enum node_type
 
 enum node_ops
 {
-    NODE_ADD,
-    NODE_DIV,
-    NODE_MUL,
-    NODE_SUB,
-    NODE_DEG
+    NODE_ADD = 0,
+    NODE_SUB = 1,
+    NODE_DIV = 2,
+    NODE_MUL = 3,
+    NODE_DEG = 4
 };
 
 struct node_t
@@ -71,13 +72,17 @@ enum runtime_tree_error_codes
     TREE_FILE_NOT_OPEN       = 1<<7,
     TREE_UNVALIBLE_FILE_SIZE = 1<<8,
     TREE_FILE_READ_FAILING   = 1<<9,
-    TREE_NODE_CREATE_FAIL    = 1<<10
+    TREE_NODE_CREATE_FAIL    = 1<<10,
+    TREE_PRINT_LATEX_FAIL    = 1<<11,
+    TREE_COMPILE_LATEX_FAIL  = 1<<16
 };
 
 enum syntax_tree_error_codes
 {
-    TREE_INCORRECT_NODE    = 1<<10,
-    FILE_TREE_SYNTAX_ERROR = 1<<11
+    TREE_INCORRECT_NODE_TYPE = 1<<12,
+    TREE_INCORRECT_NODE    = 1<<13,
+    FILE_TREE_SYNTAX_ERROR = 1<<14,
+    TREE_INCORRECT_OPER    = 1<<15
 };
 
 #endif

@@ -1,53 +1,101 @@
 Dump was summoned in
-      file: == ./BIN_TREE/SOURCE/main_test.cpp ==
+      file: == ./DIFF/main.cpp ==
       function: == main ==
-      line: == 30 ==
+      line: == 41 ==
 
 Current parametres:
 ====== struct TREE_T ======
-       tree: [0x77f9ef2f0020]
-       root: [0x7829f07e0040]
+       tree: [0x7964733e0130]
+       root: [0x7974733e0190]
 
 
 ===== DATA =====
-node [ 0x7829f07e0040 ]
-value: *
-left node [ 0x7829f07e0070 ]
-right node [ 0x7829f07e0100 ]
-
-
-node [ 0x7829f07e0070 ]
+node [ 0x7974733e0190 ]
 value: +
-left node [ 0x7829f07e00a0 ]
-right node [ 0x7829f07e00d0 ]
+left node [ 0x7974733e01c0 ]
+right node [ 0x7974733e0310 ]
 
 
-node [ 0x7829f07e00a0 ]
+node [ 0x7974733e01c0 ]
+value: *
+left node [ 0x7974733e01f0 ]
+right node [ 0x7974733e0280 ]
+
+
+node [ 0x7974733e01f0 ]
+value: +
+left node [ 0x7974733e0220 ]
+right node [ 0x7974733e0250 ]
+
+
+node [ 0x7974733e0220 ]
+value: 0
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7974733e0250 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7974733e0280 ]
+value: -
+left node [ 0x7974733e02b0 ]
+right node [ 0x7974733e02e0 ]
+
+
+node [ 0x7974733e02b0 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7974733e02e0 ]
+value: 7
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7974733e0310 ]
+value: *
+left node [ 0x7974733e0340 ]
+right node [ 0x7974733e03d0 ]
+
+
+node [ 0x7974733e0340 ]
+value: +
+left node [ 0x7974733e0370 ]
+right node [ 0x7974733e03a0 ]
+
+
+node [ 0x7974733e0370 ]
 value: 5
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7829f07e00d0 ]
+node [ 0x7974733e03a0 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7829f07e0100 ]
+node [ 0x7974733e03d0 ]
 value: -
-left node [ 0x7829f07e0130 ]
-right node [ 0x7829f07e0160 ]
+left node [ 0x7974733e0400 ]
+right node [ 0x7974733e0430 ]
 
 
-node [ 0x7829f07e0130 ]
-value: x
+node [ 0x7974733e0400 ]
+value: 1
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7829f07e0160 ]
-value: 7
+node [ 0x7974733e0430 ]
+value: 0
 left node [ (nil) ]
 right node [ (nil) ]
 
