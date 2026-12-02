@@ -1,101 +1,209 @@
 Dump was summoned in
       file: == ./DIFF/main.cpp ==
       function: == main ==
-      line: == 41 ==
+      line: == 44 ==
 
 Current parametres:
 ====== struct TREE_T ======
-       tree: [0x7964733e0130]
-       root: [0x7974733e0190]
+       tree: [0x7946017e0390]
+       root: [0x7956017e0490]
 
 
 ===== DATA =====
-node [ 0x7974733e0190 ]
+node [ 0x7956017e0490 ]
 value: +
-left node [ 0x7974733e01c0 ]
-right node [ 0x7974733e0310 ]
+left node [ 0x7956017e04c0 ]
+right node [ 0x7956017e0bb0 ]
 
 
-node [ 0x7974733e01c0 ]
-value: *
-left node [ 0x7974733e01f0 ]
-right node [ 0x7974733e0280 ]
-
-
-node [ 0x7974733e01f0 ]
-value: +
-left node [ 0x7974733e0220 ]
-right node [ 0x7974733e0250 ]
-
-
-node [ 0x7974733e0220 ]
-value: 0
-left node [ (nil) ]
-right node [ (nil) ]
-
-
-node [ 0x7974733e0250 ]
-value: 1
-left node [ (nil) ]
-right node [ (nil) ]
-
-
-node [ 0x7974733e0280 ]
+node [ 0x7956017e04c0 ]
 value: -
-left node [ 0x7974733e02b0 ]
-right node [ 0x7974733e02e0 ]
+left node [ 0x7956017e0610 ]
+right node [ 0x7956017e07c0 ]
 
 
-node [ 0x7974733e02b0 ]
+node [ 0x7956017e0610 ]
+value: *
+left node [ 0x7956017e0640 ]
+right node [ 0x7956017e06a0 ]
+
+
+node [ 0x7956017e0640 ]
+value: 3
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e06a0 ]
+value: *
+left node [ 0x7956017e06d0 ]
+right node [ 0x7956017e0700 ]
+
+
+node [ 0x7956017e06d0 ]
+value: 4
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0700 ]
+value: ^
+left node [ 0x7956017e0730 ]
+right node [ 0x7956017e0760 ]
+
+
+node [ 0x7956017e0730 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7974733e02e0 ]
-value: 7
+node [ 0x7956017e0760 ]
+value: 3
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7974733e0310 ]
-value: *
-left node [ 0x7974733e0340 ]
-right node [ 0x7974733e03d0 ]
+node [ 0x7956017e07c0 ]
+value: /
+left node [ 0x7956017e07f0 ]
+right node [ 0x7956017e0ac0 ]
 
 
-node [ 0x7974733e0340 ]
+node [ 0x7956017e07f0 ]
+value: -
+left node [ 0x7956017e08e0 ]
+right node [ 0x7956017e09a0 ]
+
+
+node [ 0x7956017e08e0 ]
+value: -
+left node [ 0x7956017e0910 ]
+right node [ 0x7956017e0940 ]
+
+
+node [ 0x7956017e0910 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0940 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e09a0 ]
 value: +
-left node [ 0x7974733e0370 ]
-right node [ 0x7974733e03a0 ]
+left node [ 0x7956017e09d0 ]
+right node [ 0x7956017e0a00 ]
 
 
-node [ 0x7974733e0370 ]
+node [ 0x7956017e09d0 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0a00 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0ac0 ]
+value: ^
+left node [ 0x7956017e0af0 ]
+right node [ 0x7956017e0b80 ]
+
+
+node [ 0x7956017e0af0 ]
+value: -
+left node [ 0x7956017e0b20 ]
+right node [ 0x7956017e0b50 ]
+
+
+node [ 0x7956017e0b20 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0b50 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0b80 ]
+value: 2
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0bb0 ]
+value: +
+left node [ 0x7956017e0be0 ]
+right node [ 0x7956017e0ee0 ]
+
+
+node [ 0x7956017e0be0 ]
+value: *
+left node [ 0x7956017e1180 ]
+right node [ 0x7956017e0e20 ]
+
+
+node [ 0x7956017e1180 ]
+value: 2
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0e20 ]
+value: +
+left node [ 0x7956017e0e50 ]
+right node [ 0x7956017e0e80 ]
+
+
+node [ 0x7956017e0e50 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0e80 ]
 value: 5
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7974733e03a0 ]
+node [ 0x7956017e0ee0 ]
+value: *
+left node [ 0x7956017e0f10 ]
+right node [ 0x7956017e0f40 ]
+
+
+node [ 0x7956017e0f10 ]
+value: 2
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x7956017e0f40 ]
+value: -
+left node [ 0x7956017e0f70 ]
+right node [ 0x7956017e0fa0 ]
+
+
+node [ 0x7956017e0f70 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x7974733e03d0 ]
-value: -
-left node [ 0x7974733e0400 ]
-right node [ 0x7974733e0430 ]
-
-
-node [ 0x7974733e0400 ]
-value: 1
-left node [ (nil) ]
-right node [ (nil) ]
-
-
-node [ 0x7974733e0430 ]
-value: 0
+node [ 0x7956017e0fa0 ]
+value: 5
 left node [ (nil) ]
 right node [ (nil) ]
 

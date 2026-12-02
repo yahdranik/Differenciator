@@ -201,7 +201,7 @@ dif_error_t dif_div(tree_t* tree, node_t* node, node_t** diffed_node)
 
     _SUB_OP(NODE_MUL, &L(L(OUT)));
     _DL(&L(L(L(OUT))));
-    _DR(&R(L(L(OUT))));
+    _CR(&R(L(L(OUT))));
 
     _SUB_OP(NODE_MUL, &R(L(OUT)));
     _CL(&L(R(L(OUT))));
@@ -219,7 +219,7 @@ dif_error_t dif_deg(tree_t* tree, node_t* node, node_t** diffed_node)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
-    if (node->right == NULL || node->right->type != NODE_NUM)
+    if (node->right == NULL || node->left == NULL)
     {
         #ifdef DEBUG
         tree->error |= TREE_INCORRECT_OPER;
@@ -230,20 +230,10 @@ dif_error_t dif_deg(tree_t* tree, node_t* node, node_t** diffed_node)
 
     if (node->right->type == NODE_NUM)
     {
-        dif_deg_num(tree, node, diffed_node);
+        return dif_deg_num(tree, node, diffed_node);
     }
 
-    else if (node->right->type == NODE_OPER)
-    {
-        dif_deg_oper(tree, node, diffed_node);
-    }
-
-    else if (node->right->type == NODE_VAR)
-    {
-        dif_deg_oper(tree, node, diffed_node);
-    }
-
-    return DIF_SUCCESS;
+    return dif_deg_oper(tree, node, diffed_node);
 }
 
 dif_error_t dif_deg_num(tree_t* tree, node_t* node, node_t** diffed_node)
@@ -274,6 +264,31 @@ dif_error_t dif_deg_num(tree_t* tree, node_t* node, node_t** diffed_node)
     _SUB_CONST(degree - 1, &R(R(L(OUT))));
 
     _DL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_deg_oper(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+
+    _OP(NODE_MUL);
+    _CN(&L(OUT));                               
+
+    _SUB_OP(NODE_ADD, &R(OUT));
+
+    _SUB_OP(NODE_MUL, &L(R(OUT)));
+    _DR(&L(L(R(OUT))));                            
+    _SUB_OP(NODE_LN, &R(L(R(OUT))));
+    _CL(&R(R(L(R(OUT)))));                         
+
+    _SUB_OP(NODE_DIV, &R(R(OUT)));
+    _SUB_OP(NODE_MUL, &L(R(R(OUT))));
+    _CR(&L(L(R(R(OUT)))));                         
+    _DL(&R(L(R(R(OUT)))));                         
+    _CL(&R(R(R(OUT))));                            
 
     return DIF_SUCCESS;
 }

@@ -23,11 +23,25 @@ enum node_type
 
 enum node_ops
 {
-    NODE_ADD = 0,
-    NODE_SUB = 1,
-    NODE_DIV = 2,
-    NODE_MUL = 3,
-    NODE_DEG = 4
+    NODE_ADD    = 0,
+    NODE_SUB    = 1,
+    NODE_DIV    = 2,
+    NODE_MUL    = 3,
+    NODE_DEG    = 4,
+    NODE_LOG    = 5,
+    NODE_LN     = 6,
+    NODE_SIN    = 7,
+    NODE_COS    = 8,
+    NODE_TG     = 9,
+    NODE_CTG    = 10,
+    NODE_ARCSIN = 11,
+    NODE_ARCCOS = 12,
+    NODE_ARCTG  = 13,
+    NODE_ARCCTG = 14,
+    NODE_EXP    = 15,
+    NODE_SH     = 16,
+    NODE_CH     = 17,
+    NODE_TH     = 18
 };
 
 struct node_t
@@ -40,7 +54,7 @@ struct node_t
         char* str;
         enum node_ops oper;
     } value;
-
+    
     node_t* left;
     node_t* right;
 };

@@ -1,4 +1,11 @@
+#ifndef DIF_COMMON_H
+#define DIF_COMMON_H
+
+
 #include <stdio.h>
+#include "math.h"
+#include "../BIN_TREE/HEADERS/Tree_Common.h"
+#include "../BIN_TREE/HEADERS/Tree_Init_Ops.h"
 
 enum dif_error_t 
 {
@@ -83,3 +90,13 @@ enum dif_error_codes
     }                                                                           \
 } while(0)
 
+#define _CN(slot) do {                                                          \
+    if (copy_node(tree, node, (slot)) == DIF_ERROR)                             \
+    {                                                                           \
+        node_destroy(tree, diffed_node);                                        \
+        return DIF_ERROR;                                                       \
+    }                                                                           \
+} while(0)
+
+
+#endif

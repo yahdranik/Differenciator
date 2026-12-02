@@ -1,11 +1,11 @@
 #include "Diff.h"
+#include "Simplify.h"
 #include "../BIN_TREE/HEADERS/Tree_Common.h"
 #include "../BIN_TREE/HEADERS/Tree_Fill_Ops.h"
 #include "../BIN_TREE/HEADERS/Tree_Init_Ops.h"
 #include "../BIN_TREE/HEADERS/Tree_Print_Ops.h"
 
 // TODO: собрать в латех несколько состояний дерева и комментарии добавить как в учбенике
-// TODO: упрощение дерева
 // TODO: убрать лишние скобки в печати
 
 int main()
@@ -36,6 +36,9 @@ int main()
 
     tree_t* diffed_tree = NULL;
     dif_tree(&tree, &diffed_tree);
+    print_latex(&tree, diffed_tree);
+
+    simplify_tree(diffed_tree);
     print_latex(&tree, diffed_tree);
 
     TREE_DUMP(html, diffed_tree);
