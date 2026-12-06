@@ -1,14 +1,18 @@
-#include "Simplify.h"
+#include "../HEADERS/Simplify.h"
+#include "../../BIN_TREE/HEADERS/Tree_Fill_Ops.h"
+#include "../HEADERS/dif_DSL.h"
 
-dif_error_t simplify_tree(tree_t* tree)
+dif_error_t simplify_tree(tree_t* tree, tree_t* simp_tree)
 {
     if (tree == NULL) return DIF_ERROR;
 
-    if (simplify_nodes(tree, &tree->root) == DIF_ERROR)
+    if (simplify_nodes(tree, &simp_tree->root) == DIF_ERROR)
     {
         tree->error |= DIF_SIMPLIFY_FAIL;
         return DIF_ERROR;
     }
+
+    tree_set_parents(simp_tree);
 
     return DIF_SUCCESS;
 }
@@ -16,7 +20,7 @@ dif_error_t simplify_tree(tree_t* tree)
 dif_error_t simplify_nodes(tree_t* tree, node_t** node)
 {
     if (tree == NULL) return DIF_ERROR;
-    if (node == NULL) return DIF_SUCCESS;
+    if (*node == NULL) return DIF_SUCCESS;
 
     if ((*node)->type != NODE_OPER)
     {
@@ -33,9 +37,7 @@ dif_error_t simplify_nodes(tree_t* tree, node_t** node)
         return DIF_ERROR;
     }
 
-    get_simplify_node(tree, node);
-
-    return DIF_SUCCESS;
+    return get_simplify_node(tree, node);
 }
 
 dif_error_t get_simplify_node(tree_t* tree, node_t** node)
@@ -87,6 +89,20 @@ dif_error_t simplify_consts(tree_t* tree, node_t** node)
             result = pow(left_value, right_value);
             break;
 
+        case NODE_LOG:
+        case NODE_LN:
+        case NODE_SIN:
+        case NODE_COS:
+        case NODE_TG:
+        case NODE_CTG:
+        case NODE_ARCSIN:
+        case NODE_ARCCOS:
+        case NODE_ARCTG:
+        case NODE_ARCCTG:
+        case NODE_EXP:
+        case NODE_SH:
+        case NODE_CH:
+        case NODE_TH:
         default:
             return DIF_SUCCESS;
     }
@@ -137,7 +153,7 @@ dif_error_t simplify_neutral(tree_t* tree, node_t** node)
         case NODE_DIV:
             if (is_num_value(left, 0) && !is_num_value(right, 0))
             {
-                node_to_num(tree, node, 0);
+                return node_to_num(tree, node, 0);
             }
             if (is_num_value(right, 1))
             {
@@ -155,7 +171,21 @@ dif_error_t simplify_neutral(tree_t* tree, node_t** node)
                 return node_to_child(tree, node, &L(*node));
             }
             break;
-
+        
+        case NODE_LOG:
+        case NODE_LN:
+        case NODE_SIN:
+        case NODE_COS:
+        case NODE_TG:
+        case NODE_CTG:
+        case NODE_ARCSIN:
+        case NODE_ARCCOS:
+        case NODE_ARCTG:
+        case NODE_ARCCTG:
+        case NODE_EXP:
+        case NODE_SH:
+        case NODE_CH:
+        case NODE_TH:
         default:
             break;
     }
@@ -180,7 +210,7 @@ dif_error_t node_to_child(tree_t* tree, node_t** node, node_t** child)
 bool is_num_value(node_t* node, double value)
 {
     if (node->type != NODE_NUM) return false;
-    return (node->value.num - value < 1e-9);
+    return fabs(node->value.num - value) < 1e-9;
 }
 
 dif_error_t node_to_num(tree_t* tree, node_t** node, double value)

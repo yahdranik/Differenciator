@@ -9,7 +9,8 @@
 #define DEBUG
 
 const size_t MAX_FILE_SIZE = 1024;
-const size_t COUNT_DIF_COMANDS = 5;
+const size_t COUNT_DIF_COMANDS = 19;
+const size_t COUNT_BINARY_OPERS = 5;
 
 typedef uint32_t error_flags_t;
 typedef void* elem_t;
@@ -27,6 +28,8 @@ enum node_ops
     NODE_SUB    = 1,
     NODE_DIV    = 2,
     NODE_MUL    = 3,
+
+// Унарные типочки
     NODE_DEG    = 4,
     NODE_LOG    = 5,
     NODE_LN     = 6,
@@ -54,7 +57,8 @@ struct node_t
         char* str;
         enum node_ops oper;
     } value;
-    
+
+    node_t* parent;
     node_t* left;
     node_t* right;
 };
@@ -98,5 +102,10 @@ enum syntax_tree_error_codes
     FILE_TREE_SYNTAX_ERROR = 1<<14,
     TREE_INCORRECT_OPER    = 1<<15
 };
+
+#define COUNT_BINARY_OPERS 5
+
+static const char* const names_opers[] = {"+", "-", "/", "*", "^", "log", "ln", "sin", "cos", "tg",
+                                          "ctg", "arcsin", "arccos", "arctg", "arcctg", "exp", "sh", "ch", "th"};
 
 #endif

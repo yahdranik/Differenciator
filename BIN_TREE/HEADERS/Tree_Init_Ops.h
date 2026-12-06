@@ -16,5 +16,7 @@ tree_error_t node_create_oper(tree_t* tree, node_t** node, node_ops value);
 
 tree_error_t node_destroy(tree_t* tree, node_t** node);
 tree_error_t tree_destroy(tree_t* tree);
+char* copy_string(const char* source);
+bool is_unary_oper(node_t* node);
 
 #endif

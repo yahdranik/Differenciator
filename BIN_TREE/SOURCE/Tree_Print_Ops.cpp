@@ -1,33 +1,17 @@
 
 #include "../HEADERS/Tree_Print_Ops.h"
+#include "../HEADERS/Tree_Init_Ops.h"
+
 
 int counter_dumps = 0;
 
 const char* get_oper_string(node_ops oper)
 {
-    switch (oper)
-    {
-        case NODE_ADD:
-            return "+";
-
-        case NODE_DIV:
-            return "/";
-
-        case NODE_MUL:
-            return "*";
-
-        case NODE_SUB:
-            return "-";
-
-        case NODE_DEG:
-            return "^";
-
-        default:
-            return NULL;
-    }
+    if (oper >= COUNT_DIF_COMANDS) return NULL;
+    return names_opers[oper];
 }
 
-const char* get_node_type_string(const node_t* node)
+const char* get_node_type_string(node_t* node)
 {
     switch (node->type)
     {
@@ -45,7 +29,7 @@ const char* get_node_type_string(const node_t* node)
     }
 }
 
-tree_error_t print_node_value(FILE* file, const node_t* node)
+tree_error_t print_node_value(FILE* file, node_t* node)
 {
     if (file == NULL || node == NULL)
     {
@@ -87,7 +71,7 @@ tree_error_t print_node_value(FILE* file, const node_t* node)
     return TREE_SUCCESS;
 }
 
-void print_node_value_dot(FILE* file, const node_t* node)
+void print_node_value_dot(FILE* file, node_t* node)
 {
     if (file == NULL || node == NULL)
     {
@@ -160,7 +144,7 @@ tree_error_t print_tree(FILE* file, tree_t* tree)
     return TREE_SUCCESS;
 }
 
-tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t deep)
+tree_error_t print_node(FILE* file, tree_t* tree, node_t* node, size_t deep)
 {
     if (tree == NULL)
     {
@@ -185,7 +169,7 @@ tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t dee
         return TREE_ERROR;
     }
 
-    if ((node->left == NULL && node->right != NULL) ||
+    if ((!is_unary_oper(node) && (node->left == NULL && node->right != NULL)) ||
         (node->right == NULL && node->left != NULL))
     {
         #ifdef DEBUG
@@ -197,9 +181,7 @@ tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t dee
 
     fprintf(file, "%*s(", (int) deep, " ");
 
-    tree_error_t res_print_value = print_node_value(file, node);
-
-    if (res_print_value == TREE_ERROR)
+    if (print_node_value(file, node) == TREE_ERROR)
     {
         return TREE_ERROR;
     }
@@ -212,12 +194,14 @@ tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t dee
         return TREE_SUCCESS;
     }
 
-    tree_error_t res_print_left = print_node(file, tree, node->left, deep + 4);
-    tree_error_t res_print_right = print_node(file, tree, node->right, deep + 4);
+    if (print_node(file, tree, node->left, deep + 4) == TREE_ERROR) return TREE_ERROR;
 
-    if (res_print_left == TREE_ERROR || res_print_right == TREE_ERROR)
+    if (node->right != NULL)
     {
-        return TREE_ERROR;
+        if (print_node(file, tree, node->right, deep + 4) == TREE_ERROR)
+        {
+            return TREE_ERROR;
+        }
     }
 
     fprintf(file, "%*s)\n", (int) deep, " ");
@@ -228,7 +212,7 @@ tree_error_t print_node(FILE* file, tree_t* tree, const node_t* node, size_t dee
 
 #ifdef DEBUG
 
-void create_nodes_dot_file(FILE* dot, const node_t* node)
+void create_nodes_dot_file(FILE* dot, node_t* node)
 {
     if (dot == NULL || node == NULL)
     {
@@ -264,11 +248,11 @@ void create_nodes_dot_file(FILE* dot, const node_t* node)
     create_nodes_dot_file(dot, node->left);
     create_nodes_dot_file(dot, node->right);
 
-    fprintf(dot, "n%p -> n%p;\n", node, node->left);
-    fprintf(dot, "n%p -> n%p;\n", node, node->right);
+    if (node->left != NULL) fprintf(dot, "n%p -> n%p;\n", node, node->left);
+    if (node->right != NULL) fprintf(dot, "n%p -> n%p;\n", node, node->right);
 }
 
-void create_tree_dot_file(FILE* dot, const tree_t* tree)
+void create_tree_dot_file(FILE* dot, tree_t* tree)
 {
     if (dot == NULL || tree == NULL)
     {
@@ -290,7 +274,7 @@ void create_tree_dot_file(FILE* dot, const tree_t* tree)
     fprintf(dot, "}\n");
 }
 
-void print_nodes_into_logs(FILE* log, const node_t* node)
+void print_nodes_into_logs(FILE* log, node_t* node)
 {
     if (log == NULL || node == NULL)
     {
@@ -310,7 +294,7 @@ void print_nodes_into_logs(FILE* log, const node_t* node)
     print_nodes_into_logs(log, node->right);
 }
 
-void tree_dump(FILE* html, const tree_t* tree, const char* file_name, const char* func_name, int line)
+void tree_dump(FILE* html, tree_t* tree, const char* file_name, const char* func_name, int line)
 {
     if (html == NULL || tree == NULL)
     {
@@ -355,8 +339,8 @@ void tree_dump(FILE* html, const tree_t* tree, const char* file_name, const char
     char file_name_listing[1000] = {};
     char script[1030] = {};
 
-    snprintf(file_name_listing, sizeof(file_name_listing), "report/tree%d.png", counter_dumps);
-    snprintf(script, sizeof(script), "dot -Tpng " DOT_FILE " -o BIN_TREE/%s", file_name_listing);
+    snprintf(file_name_listing, 1000, "report/tree%d.png", counter_dumps);
+    snprintf(script, 1030, "dot -Tpng " DOT_FILE " -o OUTPUT/%s", file_name_listing);
     system(script);
 
 // HTML -------------------------------------------------------
@@ -385,126 +369,3 @@ void tree_dump(FILE* html, const tree_t* tree, const char* file_name, const char
 }
 
 #endif
-
-
-tree_error_t print_latex_nodes(FILE* tex, tree_t* tree, node_t* node)
-{
-    if (node == NULL) return TREE_SUCCESS;
-
-    switch(node->type)
-    {
-        case NODE_NUM:
-            fprintf(tex, "%lg", node->value.num);
-            break;
-        
-        case NODE_VAR:
-            fprintf(tex, "%s", node->value.str);
-            break;
-
-        case NODE_OPER:
-            print_latex_oper(tex, tree, node);
-            break;
-
-        default:
-            tree->error |= TREE_INCORRECT_NODE_TYPE;
-            break;
-    }
-
-    return TREE_SUCCESS;
-}
-
-tree_error_t print_latex_oper(FILE* tex, tree_t* tree, node_t* node)
-{
-    if (tex == NULL) return TREE_ERROR;
-
-    switch (node->value.oper)
-    {
-        case NODE_ADD:
-            fprintf(tex, "(");
-            print_latex_nodes(tex, tree, node->left);
-            fprintf(tex, " + ");
-            print_latex_nodes(tex, tree, node->right);
-            fprintf(tex, ")");
-            break;
-
-        case NODE_SUB:
-            fprintf(tex, "(");
-            print_latex_nodes(tex, tree, node->left);
-            fprintf(tex, " - ");
-            print_latex_nodes(tex, tree, node->right);
-            fprintf(tex, ")");
-            break;
-
-        case NODE_MUL:
-            fprintf(tex, "(");
-            print_latex_nodes(tex, tree, node->left);
-            fprintf(tex, " \\cdot ");
-            print_latex_nodes(tex, tree, node->right);
-            fprintf(tex, ")");
-            break;
-
-        case NODE_DIV:
-            fprintf(tex, "\\frac{");
-            print_latex_nodes(tex, tree, node->left);
-            fprintf(tex, "}{");
-            print_latex_nodes(tex, tree, node->right);
-            fprintf(tex, "}");
-            break;
-
-        case NODE_DEG:
-            fprintf(tex, "{");
-            print_latex_nodes(tex, tree, node->left);
-            fprintf(tex, "}^{");
-            print_latex_nodes(tex, tree, node->right);
-            fprintf(tex, "}");
-            break;
-
-        default:
-            tree->error |= TREE_INCORRECT_OPER;
-            break;
-    }
-
-    return TREE_SUCCESS;
-}
-
-void print_head_latex()
-{
-    FILE* tex = fopen(LATEX_FILE, "a");
-    if (tex == NULL) return;
-
-    fprintf(tex, "\\documentclass{article}\n");
-    fprintf(tex, "\\usepackage{amsmath}\n");
-    fprintf(tex, "\\begin{document}\n");
-
-    fclose(tex);
-}
-
-void print_tail_latex_and_compile(tree_t* tree)
-{
-    FILE* tex = fopen(LATEX_FILE, "a");
-    if (tex == NULL) return;
-
-    fprintf(tex, "\\end{document}\n");
-
-    fflush(tex);
-    if (system("pdflatex -output-directory=BIN_TREE -interaction=nonstopmode -halt-on-error BIN_TREE/latex_code.tex") != 0)
-    {
-        printf("Latex compilation failed!\n");
-        tree->error |= TREE_COMPILE_LATEX_FAIL;
-    }
-
-    fclose(tex);
-}
-
-void print_latex(tree_t* tree, tree_t* new_tree)
-{
-    FILE* tex = fopen(LATEX_FILE, "a");
-    if (tex == NULL) return;
-
-    // print_latex_phrases(); скоро будт
-    fprintf(tex, "$");
-    print_latex_nodes(tex, tree, new_tree->root);
-    fprintf(tex, "$\\\\\n");
-
-    fclose(tex);
-}

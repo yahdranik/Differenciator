@@ -1,7 +1,7 @@
 #include "../HEADERS/Tree_Init_Ops.h"
 
 
-static char* copy_string(const char* source)
+char* copy_string(const char* source)
 {
     if (source == NULL) return NULL;
 
@@ -47,6 +47,7 @@ tree_error_t node_init_num(tree_t* tree, node_t* node, double value)
     node->type = NODE_NUM;
     node->value.num = value;
 
+    node->parent = NULL;
     node->left  = NULL;
     node->right = NULL;
 
@@ -80,6 +81,7 @@ tree_error_t node_init_var(tree_t* tree, node_t* node, const char* value)
 
     node->type = NODE_VAR;
 
+    node->parent = NULL;
     node->left  = NULL;
     node->right = NULL;
 
@@ -103,6 +105,7 @@ tree_error_t node_init_oper(tree_t* tree, node_t* node, node_ops value)
     node->type = NODE_OPER;
     node->value.oper = value;
 
+    node->parent = NULL;
     node->left  = NULL;
     node->right = NULL;
 
@@ -272,4 +275,10 @@ tree_error_t tree_destroy(tree_t* tree)
     if (res_root_dest == TREE_ERROR) return TREE_ERROR;
 
     return TREE_SUCCESS;
+}
+
+bool is_unary_oper(node_t* node)
+{
+    return node != NULL && node->type == NODE_OPER && node->value.oper != NODE_LOG
+           && (size_t) node->value.oper >= COUNT_BINARY_OPERS;
 }

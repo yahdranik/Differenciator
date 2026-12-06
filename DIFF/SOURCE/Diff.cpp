@@ -1,5 +1,6 @@
-#include "Diff.h"
-#include "../BIN_TREE/HEADERS/Tree_Print_Ops.h"
+#include "../HEADERS/Diff.h"
+#include "../HEADERS/dif_DSL.h"
+#include "../../BIN_TREE/HEADERS/Tree_Fill_Ops.h"
 
 dif_error_t copy_node(tree_t* tree, node_t* node, node_t** new_node)
 {
@@ -78,6 +79,7 @@ dif_error_t dif_tree(tree_t* tree, tree_t** new_tree)
 
     if (res_init == TREE_ERROR)
     {
+        free(*new_tree);
         return DIF_ERROR;
     }
 
@@ -86,15 +88,17 @@ dif_error_t dif_tree(tree_t* tree, tree_t** new_tree)
     if (res_dif == DIF_ERROR)
     {
         tree_destroy(*new_tree);
+        free(*new_tree);
         return DIF_ERROR;
     }
 
+    tree_set_parents(*new_tree);
     return DIF_SUCCESS;
 }
 
 dif_error_t dif_nodes(tree_t* tree, node_t* node, node_t** diffed_node)
 {
-    if (tree == NULL) return DIF_ERROR;
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
     
     switch (node->type)
     {
@@ -131,7 +135,6 @@ dif_error_t dif_nodes(tree_t* tree, node_t* node, node_t** diffed_node)
 
 dif_error_t dif_oper(tree_t* tree, node_t* node, node_t** diffed_node)
 {
-    dif_error_t (*dif_comands[])(tree_t*, node_t*, node_t**) = {dif_add, dif_sub, dif_div, dif_mul, dif_deg};
     node_ops oper = node->value.oper;
 
     if (oper >= 0 && oper < COUNT_DIF_COMANDS)
@@ -282,13 +285,226 @@ dif_error_t dif_deg_oper(tree_t* tree, node_t* node, node_t** diffed_node)
     _SUB_OP(NODE_MUL, &L(R(OUT)));
     _DR(&L(L(R(OUT))));                            
     _SUB_OP(NODE_LN, &R(L(R(OUT))));
-    _CL(&R(R(L(R(OUT)))));                         
+    _CL(&L(R(L(R(OUT)))));                    
 
     _SUB_OP(NODE_DIV, &R(R(OUT)));
     _SUB_OP(NODE_MUL, &L(R(R(OUT))));
     _CR(&L(L(R(R(OUT)))));                         
     _DL(&R(L(R(R(OUT)))));                         
     _CL(&R(R(R(OUT))));                            
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_log(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _DR(&L(OUT));
+    _SUB_OP(NODE_MUL, &R(OUT));
+    _CR(&L(R(OUT)));
+    _SUB_OP(NODE_LN, &R(R(OUT)));
+    _CL(&L(R(R(OUT))));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_ln(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _DL(&L(OUT));
+    _CL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_sin(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_MUL);
+    _SUB_OP(NODE_COS, &L(OUT));
+    _CL(&L(L(OUT)));
+    _DL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_cos(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_MUL);
+    _SUB_OP(NODE_MUL, &L(OUT));
+    _SUB_CONST(-1, &L(L(OUT)));
+    _SUB_OP(NODE_SIN, &R(L(OUT)));
+    _CL(&L(R(L(OUT))));
+    _DL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_tg(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _DL(&L(OUT));
+    _SUB_OP(NODE_DEG, &R(OUT));
+    _SUB_OP(NODE_COS, &L(R(OUT)));
+    _CL(&L(L(R(OUT))));
+    _SUB_CONST(2, &R(R(OUT)));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_ctg(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _SUB_OP(NODE_MUL, &L(OUT));
+    _SUB_CONST(-1, &L(L(OUT)));
+    _DL(&R(L(OUT)));
+    _SUB_OP(NODE_DEG, &R(OUT));
+    _SUB_OP(NODE_SIN, &L(R(OUT)));
+    _CL(&L(L(R(OUT))));
+    _SUB_CONST(2, &R(R(OUT)));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_arcsin(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _DL(&L(OUT));
+    _SUB_OP(NODE_DEG, &R(OUT));
+    _SUB_OP(NODE_SUB, &L(R(OUT)));
+    _SUB_CONST(1, &L(L(R(OUT))));
+    _SUB_OP(NODE_DEG, &R(L(R(OUT))));
+    _CL(&L(R(L(R(OUT)))));
+    _SUB_CONST(2, &R(R(L(R(OUT)))));
+    _SUB_CONST(0.5, &R(R(OUT)));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_arccos(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _SUB_OP(NODE_MUL, &L(OUT));
+    _SUB_CONST(-1, &L(L(OUT)));
+    _DL(&R(L(OUT)));
+    _SUB_OP(NODE_DEG, &R(OUT));
+    _SUB_OP(NODE_SUB, &L(R(OUT)));
+    _SUB_CONST(1, &L(L(R(OUT))));
+    _SUB_OP(NODE_DEG, &R(L(R(OUT))));
+    _CL(&L(R(L(R(OUT)))));
+    _SUB_CONST(2, &R(R(L(R(OUT)))));
+    _SUB_CONST(0.5, &R(R(OUT)));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_arctg(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _DL(&L(OUT));
+    _SUB_OP(NODE_ADD, &R(OUT));
+    _SUB_CONST(1, &L(R(OUT)));
+    _SUB_OP(NODE_DEG, &R(R(OUT)));
+    _CL(&L(R(R(OUT))));
+    _SUB_CONST(2, &R(R(R(OUT))));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_arcctg(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _SUB_OP(NODE_MUL, &L(OUT));
+    _SUB_CONST(-1, &L(L(OUT)));
+    _DL(&R(L(OUT)));
+    _SUB_OP(NODE_ADD, &R(OUT));
+    _SUB_CONST(1, &L(R(OUT)));
+    _SUB_OP(NODE_DEG, &R(R(OUT)));
+    _CL(&L(R(R(OUT))));
+    _SUB_CONST(2, &R(R(R(OUT))));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_exp(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_MUL);
+    _SUB_OP(NODE_EXP, &L(OUT));
+    _CL(&L(L(OUT)));
+    _DL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_sh(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_MUL);
+    _SUB_OP(NODE_CH, &L(OUT));
+    _CL(&L(L(OUT)));
+    _DL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_ch(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_MUL);
+    _SUB_OP(NODE_SH, &L(OUT));
+    _CL(&L(L(OUT)));
+    _DL(&R(OUT));
+
+    return DIF_SUCCESS;
+}
+
+dif_error_t dif_th(tree_t* tree, node_t* node, node_t** diffed_node)
+{
+    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
+
+    *diffed_node = NULL;
+    _OP(NODE_DIV);
+    _DL(&L(OUT));
+    _SUB_OP(NODE_DEG, &R(OUT));
+    _SUB_OP(NODE_CH, &L(R(OUT)));
+    _CL(&L(L(R(OUT))));
+    _SUB_CONST(2, &R(R(OUT)));
 
     return DIF_SUCCESS;
 }

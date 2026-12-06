@@ -1,26 +1,5 @@
-#ifndef DIF_COMMON_H
-#define DIF_COMMON_H
-
-
-#include <stdio.h>
-#include "math.h"
-#include "../BIN_TREE/HEADERS/Tree_Common.h"
-#include "../BIN_TREE/HEADERS/Tree_Init_Ops.h"
-
-enum dif_error_t 
-{
-    DIF_SUCCESS = 0,
-    DIF_ERROR   = 1
-};
-
-enum dif_error_codes
-{
-    DIF_OK                   = 0,
-    DIF_NODE_NOT_CREATE      = 1<<17,
-    DIF_SIMPLIFY_FAIL        = 1<<18
-};
-
-// DSL -------------------------------------------------
+#ifndef DIF_DSL_H
+#define DIF_DSL_H
 
 #define L(n) ((n)->left)
 #define R(n) ((n)->right)
@@ -36,6 +15,14 @@ enum dif_error_codes
 
 #define _SUB_OP(op, slot) do {                                                  \
     if (node_create_oper(tree, (slot), (op)) == TREE_ERROR)                     \
+    {                                                                           \
+        node_destroy(tree, diffed_node);                                        \
+        return DIF_ERROR;                                                       \
+    }                                                                           \
+} while(0)
+
+#define _SUB_VAR(var, slot) do {                                                \
+    if (node_create_var(tree, (slot), (var)) == TREE_ERROR)                     \
     {                                                                           \
         node_destroy(tree, diffed_node);                                        \
         return DIF_ERROR;                                                       \
@@ -97,6 +84,5 @@ enum dif_error_codes
         return DIF_ERROR;                                                       \
     }                                                                           \
 } while(0)
-
 
 #endif

@@ -1,0 +1,210 @@
+Dump was summoned in
+      file: == ./DIFF/main.cpp ==
+      function: == print_pricol ==
+      line: == 78 ==
+
+Current parametres:
+====== struct TREE_T ======
+       tree: [0x7693091e0390]
+       root: [0x76b3091e05d0]
+
+
+===== DATA =====
+node [ 0x76b3091e05d0 ]
+value: +
+left node [ 0x76b3091e0610 ]
+right node [ 0x76b3091e0f50 ]
+
+
+node [ 0x76b3091e0610 ]
+value: -
+left node [ 0x76b3091e07d0 ]
+right node [ 0x76b3091e0a10 ]
+
+
+node [ 0x76b3091e07d0 ]
+value: *
+left node [ 0x76b3091e0810 ]
+right node [ 0x76b3091e0890 ]
+
+
+node [ 0x76b3091e0810 ]
+value: 3
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0890 ]
+value: *
+left node [ 0x76b3091e08d0 ]
+right node [ 0x76b3091e0910 ]
+
+
+node [ 0x76b3091e08d0 ]
+value: 4
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0910 ]
+value: ^
+left node [ 0x76b3091e0950 ]
+right node [ 0x76b3091e0990 ]
+
+
+node [ 0x76b3091e0950 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0990 ]
+value: 3
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0a10 ]
+value: /
+left node [ 0x76b3091e0a50 ]
+right node [ 0x76b3091e0e10 ]
+
+
+node [ 0x76b3091e0a50 ]
+value: -
+left node [ 0x76b3091e0b90 ]
+right node [ 0x76b3091e0c90 ]
+
+
+node [ 0x76b3091e0b90 ]
+value: -
+left node [ 0x76b3091e0bd0 ]
+right node [ 0x76b3091e0c10 ]
+
+
+node [ 0x76b3091e0bd0 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0c10 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0c90 ]
+value: +
+left node [ 0x76b3091e0cd0 ]
+right node [ 0x76b3091e0d10 ]
+
+
+node [ 0x76b3091e0cd0 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0d10 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0e10 ]
+value: ^
+left node [ 0x76b3091e0e50 ]
+right node [ 0x76b3091e0f10 ]
+
+
+node [ 0x76b3091e0e50 ]
+value: -
+left node [ 0x76b3091e0e90 ]
+right node [ 0x76b3091e0ed0 ]
+
+
+node [ 0x76b3091e0e90 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0ed0 ]
+value: 1
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0f10 ]
+value: 2
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e0f50 ]
+value: +
+left node [ 0x76b3091e0f90 ]
+right node [ 0x76b3091e1390 ]
+
+
+node [ 0x76b3091e0f90 ]
+value: *
+left node [ 0x76b3091e1710 ]
+right node [ 0x76b3091e1290 ]
+
+
+node [ 0x76b3091e1710 ]
+value: 2
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e1290 ]
+value: +
+left node [ 0x76b3091e12d0 ]
+right node [ 0x76b3091e1310 ]
+
+
+node [ 0x76b3091e12d0 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e1310 ]
+value: 5
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e1390 ]
+value: *
+left node [ 0x76b3091e13d0 ]
+right node [ 0x76b3091e1410 ]
+
+
+node [ 0x76b3091e13d0 ]
+value: 2
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e1410 ]
+value: -
+left node [ 0x76b3091e1450 ]
+right node [ 0x76b3091e1490 ]
+
+
+node [ 0x76b3091e1450 ]
+value: x
+left node [ (nil) ]
+right node [ (nil) ]
+
+
+node [ 0x76b3091e1490 ]
+value: 5
+left node [ (nil) ]
+right node [ (nil) ]
+
+

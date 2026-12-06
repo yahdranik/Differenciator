@@ -1,5 +1,5 @@
 #include "../HEADERS/Tree_Fill_Ops.h"
-
+#include "../HEADERS/Tree_Print_Ops.h"
 
 tree_error_t create_node_from_string(tree_t* tree, node_t** node, const char* str)
 {
@@ -16,29 +16,12 @@ tree_error_t create_node_from_string(tree_t* tree, node_t** node, const char* st
         return node_create_num(tree, node, num);
     }
 
-    if (strcmp(str, "+") == 0)
+    for (size_t i = 0; i < COUNT_DIF_COMANDS; i++)
     {
-        return node_create_oper(tree, node, NODE_ADD);
-    }
-
-    if (strcmp(str, "/") == 0)
-    {
-        return node_create_oper(tree, node, NODE_DIV);
-    }
-
-    if (strcmp(str, "*") == 0)
-    {
-        return node_create_oper(tree, node, NODE_MUL);
-    }
-
-    if (strcmp(str, "-") == 0)
-    {
-        return node_create_oper(tree, node, NODE_SUB);
-    }
-
-    if (strcmp(str, "^") == 0)
-    {
-        return node_create_oper(tree, node, NODE_DEG);
+        if (strcmp(str, get_oper_string((node_ops) i)) == 0)
+        {
+            return node_create_oper(tree, node, (node_ops) i);
+        }
     }
 
     return node_create_var(tree, node, str);
@@ -161,6 +144,7 @@ tree_error_t fill_tree(FILE* file, tree_t* tree, const char* file_name)
     }
 
     free(buffer);
+    tree_set_parents(tree);
 
     if (res_of_fill == TREE_ERROR)
     {
@@ -171,7 +155,6 @@ tree_error_t fill_tree(FILE* file, tree_t* tree, const char* file_name)
     return TREE_SUCCESS;
 }
 
-
 void skip_spaces(char** position)
 {
     while (**position == ' ' || **position == '\n' || **position == '\t' || **position == '\r')
@@ -179,7 +162,6 @@ void skip_spaces(char** position)
         (*position)++;
     }
 }
-
 
 tree_error_t pref_expect_char(tree_t* tree, char** position, char expected)
 {
@@ -286,21 +268,43 @@ tree_error_t pref_read_node(tree_t* tree, node_t** node, char** position)
         return TREE_SUCCESS;
     }
 
-    tree_error_t res_read_left = pref_read_node(tree, &(*node)->left, position);
+    if (is_unary_oper(*node))
+    {
+        if (pref_read_node(tree, &(*node)->left, position) == TREE_ERROR)
+        {
+            return TREE_ERROR;
+        }
 
-    if (res_read_left == TREE_ERROR)
+        return pref_expect_char(tree, position, ')');
+    }
+
+    if( pref_read_node(tree, &(*node)->left, position) == TREE_ERROR)
     {
         return TREE_ERROR;
     }
 
-    tree_error_t res_read_right = pref_read_node(tree, &(*node)->right, position);
-
-    if (res_read_right == TREE_ERROR)
+    if (pref_read_node(tree, &(*node)->right, position) == TREE_ERROR)
     {
         return TREE_ERROR;
     }
 
-    tree_error_t res_exp_last_symbol = pref_expect_char(tree, position, ')');
+    return pref_expect_char(tree, position, ')');
+}
 
-    return res_exp_last_symbol;
+void set_parents(node_t* node, node_t* parent)
+{
+    if (node == NULL) return;
+    node->parent = parent;
+
+    set_parents(node->left, node);
+    set_parents(node->right, node);
+}
+
+tree_error_t tree_set_parents(tree_t* tree)
+{
+    if (tree == NULL) return TREE_ERROR;
+
+    set_parents(tree->root, NULL);
+
+    return TREE_SUCCESS;
 }
