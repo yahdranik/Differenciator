@@ -30,9 +30,4 @@ dif_error_t dif_sh(tree_t* tree, node_t* node, node_t** diffed_node);
 dif_error_t dif_ch(tree_t* tree, node_t* node, node_t** diffed_node);
 dif_error_t dif_th(tree_t* tree, node_t* node, node_t** diffed_node);
 
-dif_error_t (*dif_comands[])(tree_t*, node_t*, node_t**) = {dif_add, dif_sub, dif_div, dif_mul, dif_deg,
-                                                            dif_log, dif_ln, dif_sin, dif_cos, dif_tg, dif_ctg,
-                                                            dif_arcsin, dif_arccos, dif_arctg, dif_arcctg,
-                                                            dif_exp, dif_sh, dif_ch, dif_th};
-
 #endif

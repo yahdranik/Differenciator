@@ -131,7 +131,7 @@ void print_tail_latex_and_compile(tree_t* tree)
     fprintf(tex, "\\end{document}\n");
 
     fflush(tex);
-    if (system("pdflatex -output-directory=BIN_TREE -interaction=nonstopmode -halt-on-error BIN_TREE/latex_code.tex") != 0)
+    if (system("pdflatex -output-directory=OUTPUT -interaction=nonstopmode -halt-on-error " LATEX_FILE) != 0)
     {
         printf("Latex compilation failed!\n");
         tree->error |= TREE_COMPILE_LATEX_FAIL;
@@ -267,7 +267,7 @@ dif_error_t print_diffed_func(FILE* html, FILE* tex, tree_t* tree)
 
     if (print_latex_nodes(tex, tree, diffed_tree->root) == TREE_ERROR) return DIF_ERROR;
 
-    TREE_DUMP(html, tree);
+    TREE_DUMP(html, diffed_tree);
 
     tree_destroy(diffed_tree);
     free(diffed_tree);
@@ -298,7 +298,6 @@ dif_error_t print_pricol(FILE* html, tree_t* tree)
     fprintf(tex, "$\\\\\n\nПродифференцируем\\\\\n\n$");
     print_diffed_func(html, tex, tree);
 
-    TREE_DUMP(html, tree);
 
     fprintf(tex, "$\\\\\n\nПример очевидный настолько, что с ним справится слепая бухая бабушка, параллельно смотря телик, "
                  "поэтому нет необходимости в его разборе.\n");

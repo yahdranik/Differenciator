@@ -339,8 +339,8 @@ void tree_dump(FILE* html, tree_t* tree, const char* file_name, const char* func
     char file_name_listing[1000] = {};
     char script[1030] = {};
 
-    snprintf(file_name_listing, 1000, "report/tree%d.png", counter_dumps);
-    snprintf(script, 1030, "dot -Tpng " DOT_FILE " -o OUTPUT/%s", file_name_listing);
+    snprintf(file_name_listing, 1000, "OUTPUT/report/tree%d.png", counter_dumps);
+    snprintf(script, 1030, "dot -Tpng " DOT_FILE " -o %s", file_name_listing);
     system(script);
 
 // HTML -------------------------------------------------------
