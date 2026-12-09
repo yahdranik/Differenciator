@@ -1,7 +1,10 @@
 #include "../HEADERS/Latex.h"
+#include "../HEADERS/Plot.h"
 #include "../../BIN_TREE/HEADERS/Tree_Fill_Ops.h"
 #include "../../BIN_TREE/HEADERS/Tree_Init_Ops.h"
 #include "../../BIN_TREE/HEADERS/Tree_Print_Ops.h"
+
+// TODO: пользовательская программа: файловый ввод теста -> взятие производной и разложение функции в тейлора + график.
 
 int main()
 {
@@ -23,6 +26,8 @@ int main()
         printf("Filling failed\n");
         return -1;
     }
+    FILE* plot = fopen("INPUT/graphic_script.gnu", "w");
+    print_plot(plot, &tree, tree.root);
 
     print_pricol(html, &tree);
 

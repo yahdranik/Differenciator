@@ -1,274 +1,274 @@
 Dump was summoned in
       file: == DIFF/SOURCE/Latex.cpp ==
       function: == print_diffed_func ==
-      line: == 270 ==
+      line: == 271 ==
 
 Current parametres:
 ====== struct TREE_T ======
-       tree: [0x724e96de0630]
-       root: [0x726e96de2010]
+       tree: [0x6e41fbfe0630]
+       root: [0x6e61fbfe2010]
 
 
 ===== DATA =====
-node [ 0x726e96de2010 ]
+node [ 0x6e61fbfe2010 ]
 value: -
-left node [ 0x726e96de2050 ]
-right node [ 0x726e96de2a50 ]
+left node [ 0x6e61fbfe2050 ]
+right node [ 0x6e61fbfe2a50 ]
 
 
-node [ 0x726e96de2050 ]
+node [ 0x6e61fbfe2050 ]
 value: +
-left node [ 0x726e96de2090 ]
-right node [ 0x726e96de2550 ]
+left node [ 0x6e61fbfe2090 ]
+right node [ 0x6e61fbfe2550 ]
 
 
-node [ 0x726e96de2090 ]
+node [ 0x6e61fbfe2090 ]
 value: +
-left node [ 0x726e96de20d0 ]
-right node [ 0x726e96de2350 ]
+left node [ 0x6e61fbfe20d0 ]
+right node [ 0x6e61fbfe2350 ]
 
 
-node [ 0x726e96de20d0 ]
+node [ 0x6e61fbfe20d0 ]
 value: *
-left node [ 0x726e96de2150 ]
-right node [ 0x726e96de22d0 ]
+left node [ 0x6e61fbfe2150 ]
+right node [ 0x6e61fbfe22d0 ]
 
 
-node [ 0x726e96de2150 ]
+node [ 0x6e61fbfe2150 ]
 value: *
-left node [ 0x726e96de2190 ]
-right node [ 0x726e96de2210 ]
+left node [ 0x6e61fbfe2190 ]
+right node [ 0x6e61fbfe2210 ]
 
 
-node [ 0x726e96de2190 ]
+node [ 0x6e61fbfe2190 ]
 value: 2
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2210 ]
+node [ 0x6e61fbfe2210 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de22d0 ]
+node [ 0x6e61fbfe22d0 ]
 value: sin
-left node [ 0x726e96de2310 ]
+left node [ 0x6e61fbfe2310 ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2310 ]
+node [ 0x6e61fbfe2310 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2350 ]
+node [ 0x6e61fbfe2350 ]
 value: *
-left node [ 0x726e96de2390 ]
-right node [ 0x726e96de2490 ]
+left node [ 0x6e61fbfe2390 ]
+right node [ 0x6e61fbfe2490 ]
 
 
-node [ 0x726e96de2390 ]
+node [ 0x6e61fbfe2390 ]
 value: ^
-left node [ 0x726e96de23d0 ]
-right node [ 0x726e96de2410 ]
+left node [ 0x6e61fbfe23d0 ]
+right node [ 0x6e61fbfe2410 ]
 
 
-node [ 0x726e96de23d0 ]
+node [ 0x6e61fbfe23d0 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2410 ]
+node [ 0x6e61fbfe2410 ]
 value: 2
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2490 ]
+node [ 0x6e61fbfe2490 ]
 value: cos
-left node [ 0x726e96de24d0 ]
+left node [ 0x6e61fbfe24d0 ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de24d0 ]
+node [ 0x6e61fbfe24d0 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2550 ]
+node [ 0x6e61fbfe2550 ]
 value: /
-left node [ 0x726e96de2590 ]
-right node [ 0x726e96de2910 ]
+left node [ 0x6e61fbfe2590 ]
+right node [ 0x6e61fbfe2910 ]
 
 
-node [ 0x726e96de2590 ]
+node [ 0x6e61fbfe2590 ]
 value: -
-left node [ 0x726e96de25d0 ]
-right node [ 0x726e96de27d0 ]
+left node [ 0x6e61fbfe25d0 ]
+right node [ 0x6e61fbfe27d0 ]
 
 
-node [ 0x726e96de25d0 ]
+node [ 0x6e61fbfe25d0 ]
 value: *
-left node [ 0x726e96de2610 ]
-right node [ 0x726e96de26d0 ]
+left node [ 0x6e61fbfe2610 ]
+right node [ 0x6e61fbfe26d0 ]
 
 
-node [ 0x726e96de2610 ]
+node [ 0x6e61fbfe2610 ]
 value: /
-left node [ 0x726e96de2650 ]
-right node [ 0x726e96de2690 ]
+left node [ 0x6e61fbfe2650 ]
+right node [ 0x6e61fbfe2690 ]
 
 
-node [ 0x726e96de2650 ]
+node [ 0x6e61fbfe2650 ]
 value: 1
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2690 ]
+node [ 0x6e61fbfe2690 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de26d0 ]
+node [ 0x6e61fbfe26d0 ]
 value: +
-left node [ 0x726e96de2710 ]
-right node [ 0x726e96de2750 ]
+left node [ 0x6e61fbfe2710 ]
+right node [ 0x6e61fbfe2750 ]
 
 
-node [ 0x726e96de2710 ]
+node [ 0x6e61fbfe2710 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2750 ]
+node [ 0x6e61fbfe2750 ]
 value: 1
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de27d0 ]
+node [ 0x6e61fbfe27d0 ]
 value: ln
-left node [ 0x726e96de2810 ]
+left node [ 0x6e61fbfe2810 ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2810 ]
+node [ 0x6e61fbfe2810 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2910 ]
+node [ 0x6e61fbfe2910 ]
 value: ^
-left node [ 0x726e96de2950 ]
-right node [ 0x726e96de2a10 ]
+left node [ 0x6e61fbfe2950 ]
+right node [ 0x6e61fbfe2a10 ]
 
 
-node [ 0x726e96de2950 ]
+node [ 0x6e61fbfe2950 ]
 value: +
-left node [ 0x726e96de2990 ]
-right node [ 0x726e96de29d0 ]
+left node [ 0x6e61fbfe2990 ]
+right node [ 0x6e61fbfe29d0 ]
 
 
-node [ 0x726e96de2990 ]
+node [ 0x6e61fbfe2990 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de29d0 ]
+node [ 0x6e61fbfe29d0 ]
 value: 1
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2a10 ]
+node [ 0x6e61fbfe2a10 ]
 value: 2
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2a50 ]
+node [ 0x6e61fbfe2a50 ]
 value: /
-left node [ 0x726e96de2ad0 ]
-right node [ 0x726e96de2c50 ]
+left node [ 0x6e61fbfe2ad0 ]
+right node [ 0x6e61fbfe2c50 ]
 
 
-node [ 0x726e96de2ad0 ]
+node [ 0x6e61fbfe2ad0 ]
 value: *
-left node [ 0x726e96de2b10 ]
-right node [ 0x726e96de2b50 ]
+left node [ 0x6e61fbfe2b10 ]
+right node [ 0x6e61fbfe2b50 ]
 
 
-node [ 0x726e96de2b10 ]
+node [ 0x6e61fbfe2b10 ]
 value: 3
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2b50 ]
+node [ 0x6e61fbfe2b50 ]
 value: ^
-left node [ 0x726e96de2b90 ]
-right node [ 0x726e96de2bd0 ]
+left node [ 0x6e61fbfe2b90 ]
+right node [ 0x6e61fbfe2bd0 ]
 
 
-node [ 0x726e96de2b90 ]
+node [ 0x6e61fbfe2b90 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2bd0 ]
+node [ 0x6e61fbfe2bd0 ]
 value: 2
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2c50 ]
+node [ 0x6e61fbfe2c50 ]
 value: +
-left node [ 0x726e96de2c90 ]
-right node [ 0x726e96de2cd0 ]
+left node [ 0x6e61fbfe2c90 ]
+right node [ 0x6e61fbfe2cd0 ]
 
 
-node [ 0x726e96de2c90 ]
+node [ 0x6e61fbfe2c90 ]
 value: 1
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2cd0 ]
+node [ 0x6e61fbfe2cd0 ]
 value: ^
-left node [ 0x726e96de2d10 ]
-right node [ 0x726e96de2dd0 ]
+left node [ 0x6e61fbfe2d10 ]
+right node [ 0x6e61fbfe2dd0 ]
 
 
-node [ 0x726e96de2d10 ]
+node [ 0x6e61fbfe2d10 ]
 value: ^
-left node [ 0x726e96de2d50 ]
-right node [ 0x726e96de2d90 ]
+left node [ 0x6e61fbfe2d50 ]
+right node [ 0x6e61fbfe2d90 ]
 
 
-node [ 0x726e96de2d50 ]
+node [ 0x6e61fbfe2d50 ]
 value: x
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2d90 ]
+node [ 0x6e61fbfe2d90 ]
 value: 3
 left node [ (nil) ]
 right node [ (nil) ]
 
 
-node [ 0x726e96de2dd0 ]
+node [ 0x6e61fbfe2dd0 ]
 value: 2
 left node [ (nil) ]
 right node [ (nil) ]

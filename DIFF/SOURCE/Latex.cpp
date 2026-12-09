@@ -117,7 +117,8 @@ void print_head_latex()
     fprintf(tex, "\\usepackage{amsmath}\n");
     fprintf(tex, "\\usepackage[utf8]{inputenc}\n"
                  "\\usepackage[T2A]{fontenc}\n"
-                 "\\usepackage[russian]{babel}\n");
+                 "\\usepackage[russian]{babel}\n"
+                 "\\usepackage{pdfpages}\n");
     fprintf(tex, "\\begin{document}\n");
 
     fclose(tex);
@@ -301,6 +302,7 @@ dif_error_t print_pricol(FILE* html, tree_t* tree)
 
     fprintf(tex, "$\\\\\n\nПример очевидный настолько, что с ним справится слепая бухая бабушка, параллельно смотря телик, "
                  "поэтому нет необходимости в его разборе.\n");
+    fprintf(tex, "\\includepdf[pages=-]{graph.pdf}\n");
     fclose(tex);
 
     print_tail_latex_and_compile(tree);
