@@ -296,7 +296,7 @@ dif_error_t print_pricol(FILE* html, tree_t* tree)
                  "Рассмотрим простейшую функцию:\\\\\n\n$");
     print_latex_nodes(tex, tree, tree->root);
 
-    fprintf(tex, "$\\\\\n\nПродифференцируем\\\\\n\n$");
+    fprintf(tex, "$\\\\\n\nПродифференцируем и получим:\\\\\n\n$");
     print_diffed_func(html, tex, tree);
 
 
