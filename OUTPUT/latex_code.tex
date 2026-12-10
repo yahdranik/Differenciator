@@ -37,13 +37,16 @@ $(\operatorname{ch}(x))'  =   \operatorname{sh}\left(x\right)$\\
 $(\operatorname{th}(x))'  =   \frac{1}{{\operatorname{ch}\left(x\right)}^{2}}$\\
 
 \subsection{Детальный прям оч подробный разбор примеров}
-Рассмотрим простейшую функцию:\\
+Рассмотрим простейшую функцию и продифференцируем ее:
 
 ${x}^{2} \cdot \operatorname{sin}\left(x\right) + \frac{\operatorname{ln}\left(x\right)}{x + 1} - \operatorname{arctg}\left({x}^{3}\right)$\\
+--> $1 + 0$\\
+--> $2 \cdot {x}^{1} \cdot 1 \cdot \operatorname{sin}\left(x\right) + {x}^{2} \cdot \operatorname{cos}\left(x\right) \cdot 1 + \frac{\frac{1}{x} \cdot x + 1 - \operatorname{ln}\left(x\right) \cdot 1 + 0}{{x + 1}^{2}}$\\
+--> $2 \cdot {x}^{1} \cdot 1 \cdot \operatorname{sin}\left(x\right) + {x}^{2} \cdot \operatorname{cos}\left(x\right) \cdot 1 + \frac{\frac{1}{x} \cdot x + 1 - \operatorname{ln}\left(x\right) \cdot 1 + 0}{{x + 1}^{2}} - \frac{3 \cdot {x}^{2} \cdot 1}{1 + {{x}^{3}}^{2}}$\\
 
-Продифференцируем и получим:\\
+В итоге получим:
 
-$2 \cdot x \cdot \operatorname{sin}\left(x\right) + {x}^{2} \cdot \operatorname{cos}\left(x\right) + \frac{\frac{1}{x} \cdot (x + 1) - \operatorname{ln}\left(x\right)}{{(x + 1)}^{2}} - \frac{3 \cdot {x}^{2}}{1 + {({x}^{3})}^{2}}$\\
+$2 \cdot x \cdot \operatorname{sin}\left(x\right) + {x}^{2} \cdot \operatorname{cos}\left(x\right) + \frac{\frac{1}{x} \cdot (x + 1) - \operatorname{ln}\left(x\right)}{{(x + 1)}^{2}} - \frac{3 \cdot {x}^{2}}{1 + {({x}^{3})}^{2}}$
 
 Пример очевидный настолько, что с ним справится слепая бухая бабушка, параллельно смотря телик, поэтому нет необходимости в его разборе.
 \includepdf[pages=-]{graph.pdf}

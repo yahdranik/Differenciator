@@ -1,6 +1,7 @@
 #include "../HEADERS/Diff.h"
 #include "../HEADERS/dif_DSL.h"
 #include "../../BIN_TREE/HEADERS/Tree_Fill_Ops.h"
+#include "../HEADERS/Latex.h"
 
 dif_error_t (*dif_comands[])(tree_t*, node_t*, node_t**) = {dif_add, dif_sub, dif_div, dif_mul, dif_deg,
                                                             dif_log, dif_ln, dif_sin, dif_cos, dif_tg, dif_ctg,
@@ -167,6 +168,10 @@ dif_error_t dif_add(tree_t* tree, node_t* node, node_t** diffed_node)
     _DL(&L(OUT));
     _DR(&R(OUT));
 
+    tree_t new_tree = {};
+    new_tree.root = *diffed_node;
+    print_latex(tree,  &new_tree);
+
     return DIF_SUCCESS;
 }
 
@@ -180,6 +185,10 @@ dif_error_t dif_sub(tree_t* tree, node_t* node, node_t** diffed_node)
     _OP(NODE_SUB);
     _DL(&L(OUT));
     _DR(&R(OUT));
+
+    tree_t new_tree = {};
+    new_tree.root = *diffed_node;
+    print_latex(tree,  &new_tree);
 
     return DIF_SUCCESS;
 }

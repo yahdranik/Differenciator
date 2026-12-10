@@ -146,7 +146,7 @@ void print_latex(tree_t* tree, tree_t* new_tree)
     FILE* tex = fopen(LATEX_FILE, "a");
     if (tex == NULL) return;
 
-    fprintf(tex, "$");
+    fprintf(tex, "--> $");
     print_latex_nodes(tex, tree, new_tree->root);
     fprintf(tex, "$\\\\\n");
 
@@ -293,14 +293,16 @@ dif_error_t print_pricol(FILE* html, tree_t* tree)
     print_latex_directory(tex, tree);
 
     fprintf(tex, "\\subsection{Детальный прям оч подробный разбор примеров}\n"
-                 "Рассмотрим простейшую функцию:\\\\\n\n$");
+                 "Рассмотрим простейшую функцию и продифференцируем ее:\n\n$");
     print_latex_nodes(tex, tree, tree->root);
+    fprintf(tex, "$\\\\\n");
 
-    fprintf(tex, "$\\\\\n\nПродифференцируем и получим:\\\\\n\n$");
+    fflush(tex);
+    fprintf(tex, "\nВ итоге получим:\n\n$");
     print_diffed_func(html, tex, tree);
 
 
-    fprintf(tex, "$\\\\\n\nПример очевидный настолько, что с ним справится слепая бухая бабушка, параллельно смотря телик, "
+    fprintf(tex, "$\n\nПример очевидный настолько, что с ним справится слепая бухая бабушка, параллельно смотря телик, "
                  "поэтому нет необходимости в его разборе.\n");
     fprintf(tex, "\\includepdf[pages=-]{graph.pdf}\n");
     fclose(tex);
