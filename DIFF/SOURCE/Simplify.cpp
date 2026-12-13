@@ -4,11 +4,14 @@
 
 dif_error_t simplify_tree(tree_t* tree, tree_t* simp_tree)
 {
-    if (tree == NULL) return DIF_ERROR;
-
-    if (simplify_nodes(tree, &simp_tree->root) == DIF_ERROR)
+    if (tree == NULL || simp_tree == NULL)
     {
-        tree->error |= DIF_SIMPLIFY_FAIL;
+        return DIF_ERROR;
+    }
+
+    if (simplify_nodes(simp_tree, &simp_tree->root) == DIF_ERROR)
+    {
+        simp_tree->error |= DIF_SIMPLIFY_FAIL;
         return DIF_ERROR;
     }
 

@@ -2,13 +2,15 @@
 #include "../HEADERS/dif_DSL.h"
 #include "../../BIN_TREE/HEADERS/Tree_Fill_Ops.h"
 #include "../HEADERS/Latex.h"
+#include "../../BIN_TREE/HEADERS/Tree_Print_Ops.h"
 
-dif_error_t (*dif_comands[])(tree_t*, node_t*, node_t**) = {dif_add, dif_sub, dif_div, dif_mul, dif_deg,
-                                                            dif_log, dif_ln, dif_sin, dif_cos, dif_tg, dif_ctg,
-                                                            dif_arcsin, dif_arccos, dif_arctg, dif_arcctg,
-                                                            dif_exp, dif_sh, dif_ch, dif_th};
-
-                                                            
+dif_error_t (*dif_comands[])(tree_t*, node_t*, node_t**, const char*, FILE*) = {
+    dif_add, dif_sub, dif_div, dif_mul, dif_deg,
+    dif_log, dif_ln, dif_sin, dif_cos, dif_tg, dif_ctg,
+    dif_arcsin, dif_arccos, dif_arctg, dif_arcctg,
+    dif_exp, dif_sh, dif_ch, dif_th
+};
+                              
 dif_error_t copy_node(tree_t* tree, node_t* node, node_t** new_node)
 {
     if (tree == NULL || new_node == NULL)
@@ -69,33 +71,33 @@ dif_error_t copy_node(tree_t* tree, node_t* node, node_t** new_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_tree(tree_t* tree, tree_t** new_tree)
+
+dif_error_t dif_tree(tree_t* tree, tree_t** new_tree, const char* variable, FILE* tex)
 {
-    if (tree == NULL || new_tree == NULL || tree->root == NULL)
+    if (tree == NULL || new_tree == NULL || tree->root == NULL ||
+        variable == NULL || *variable == '\0')
     {
         return DIF_ERROR;
     }
-    
+
     *new_tree = (tree_t*) calloc(1, sizeof(tree_t));
+
     if (*new_tree == NULL)
-    {
         return DIF_ERROR;
-    }
 
-    tree_error_t res_init = tree_init(*new_tree);
-
-    if (res_init == TREE_ERROR)
+    if (tree_init(*new_tree) == TREE_ERROR)
     {
         free(*new_tree);
+        *new_tree = NULL;
         return DIF_ERROR;
     }
 
-    dif_error_t res_dif = dif_nodes(tree, tree->root, &(*new_tree)->root);
-
-    if (res_dif == DIF_ERROR)
+    if (dif_nodes(tree, tree->root, &(*new_tree)->root,
+                  variable, tex) == DIF_ERROR)
     {
         tree_destroy(*new_tree);
         free(*new_tree);
+        *new_tree = NULL;
         return DIF_ERROR;
     }
 
@@ -103,10 +105,14 @@ dif_error_t dif_tree(tree_t* tree, tree_t** new_tree)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_nodes(tree_t* tree, node_t* node, node_t** diffed_node)
+
+dif_error_t dif_nodes(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
-    if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
-    
+    if (tree == NULL || node == NULL || diffed_node == NULL || variable == NULL)
+    {
+        return DIF_ERROR;
+    }
+
     switch (node->type)
     {
         case NODE_NUM:
@@ -116,22 +122,29 @@ dif_error_t dif_nodes(tree_t* tree, node_t* node, node_t** diffed_node)
                 return DIF_ERROR;
             }
             break;
-        
+
         case NODE_VAR:
-            if (node_create_num(tree, diffed_node, 1) == TREE_ERROR)
+        {
+            double der = (strcmp(node->value.str, variable) == 0) ? 1 : 0;
+
+            if (node_create_num(tree, diffed_node, der) == TREE_ERROR)
             {
                 tree->error |= DIF_NODE_NOT_CREATE;
                 return DIF_ERROR;
             }
             break;
-            
+        }
+
         case NODE_OPER:
-            if (dif_oper(tree, node, diffed_node) == DIF_ERROR)
-            {
+            if (dif_oper(tree, node, diffed_node, variable, tex) == DIF_ERROR)
                 return DIF_ERROR;
+
+            if (tex != NULL)
+            {
+                print_latex_diff_step(tree, node, *diffed_node, variable, tex);
             }
             break;
-        
+
         default:
             tree->error |= TREE_INCORRECT_NODE_TYPE;
             return DIF_ERROR;
@@ -140,13 +153,19 @@ dif_error_t dif_nodes(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_oper(tree_t* tree, node_t* node, node_t** diffed_node)
+
+dif_error_t dif_oper(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
+    if (tree == NULL || node == NULL || diffed_node == NULL || variable == NULL)
+    {
+        return DIF_ERROR;
+    }
+
     node_ops oper = node->value.oper;
 
     if (oper >= 0 && oper < COUNT_DIF_COMANDS)
     {
-        if (dif_comands[oper](tree, node, diffed_node) == DIF_ERROR)
+        if (dif_comands[oper](tree, node, diffed_node, variable, tex) == DIF_ERROR)
         {
             return DIF_ERROR;
         }
@@ -160,7 +179,7 @@ dif_error_t dif_oper(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_add(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_add(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -168,14 +187,14 @@ dif_error_t dif_add(tree_t* tree, node_t* node, node_t** diffed_node)
     _DL(&L(OUT));
     _DR(&R(OUT));
 
-    tree_t new_tree = {};
-    new_tree.root = *diffed_node;
-    print_latex(tree,  &new_tree);
+    // tree_t new_tree = {};
+    // new_tree.root = *diffed_node;
+    // print_latex(tree,  &new_tree);
 
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_sub(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_sub(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL)
         return DIF_ERROR;
@@ -186,14 +205,14 @@ dif_error_t dif_sub(tree_t* tree, node_t* node, node_t** diffed_node)
     _DL(&L(OUT));
     _DR(&R(OUT));
 
-    tree_t new_tree = {};
-    new_tree.root = *diffed_node;
-    print_latex(tree,  &new_tree);
+    // tree_t new_tree = {};
+    // new_tree.root = *diffed_node;
+    // print_latex(tree,  &new_tree);
 
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_mul(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_mul(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -210,7 +229,7 @@ dif_error_t dif_mul(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_div(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_div(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -233,7 +252,7 @@ dif_error_t dif_div(tree_t* tree, node_t* node, node_t** diffed_node)
     
 }
 
-dif_error_t dif_deg(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_deg(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -248,13 +267,13 @@ dif_error_t dif_deg(tree_t* tree, node_t* node, node_t** diffed_node)
 
     if (node->right->type == NODE_NUM)
     {
-        return dif_deg_num(tree, node, diffed_node);
+        return dif_deg_num(tree, node, diffed_node, variable, tex);
     }
 
-    return dif_deg_oper(tree, node, diffed_node);
+    return dif_deg_oper(tree, node, diffed_node, variable, tex);
 }
 
-dif_error_t dif_deg_num(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_deg_num(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     double degree = node->right->value.num;
 
@@ -286,7 +305,7 @@ dif_error_t dif_deg_num(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_deg_oper(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_deg_oper(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -311,7 +330,7 @@ dif_error_t dif_deg_oper(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_log(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_log(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -326,7 +345,7 @@ dif_error_t dif_log(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_ln(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_ln(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -338,7 +357,7 @@ dif_error_t dif_ln(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_sin(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_sin(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -351,7 +370,7 @@ dif_error_t dif_sin(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_cos(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_cos(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -366,7 +385,7 @@ dif_error_t dif_cos(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_tg(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_tg(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -381,7 +400,7 @@ dif_error_t dif_tg(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_ctg(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_ctg(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -398,7 +417,7 @@ dif_error_t dif_ctg(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_arcsin(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_arcsin(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -416,7 +435,7 @@ dif_error_t dif_arcsin(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_arccos(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_arccos(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -436,7 +455,7 @@ dif_error_t dif_arccos(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_arctg(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_arctg(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -452,7 +471,7 @@ dif_error_t dif_arctg(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_arcctg(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_arcctg(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -470,7 +489,7 @@ dif_error_t dif_arcctg(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_exp(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_exp(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -483,7 +502,7 @@ dif_error_t dif_exp(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_sh(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_sh(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -496,7 +515,7 @@ dif_error_t dif_sh(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_ch(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_ch(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 
@@ -509,7 +528,7 @@ dif_error_t dif_ch(tree_t* tree, node_t* node, node_t** diffed_node)
     return DIF_SUCCESS;
 }
 
-dif_error_t dif_th(tree_t* tree, node_t* node, node_t** diffed_node)
+dif_error_t dif_th(tree_t* tree, node_t* node, node_t** diffed_node, const char* variable, FILE* tex)
 {
     if (tree == NULL || node == NULL || diffed_node == NULL) return DIF_ERROR;
 

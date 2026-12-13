@@ -46,7 +46,7 @@
 } while(0)
 
 #define _DL(slot) do {                                                          \
-    if (dif_nodes(tree, L(node), (slot)) == DIF_ERROR)                          \
+    if (dif_nodes(tree, L(node), (slot), variable, tex) == DIF_ERROR)           \
     {                                                                           \
         node_destroy(tree, diffed_node);                                        \
         return DIF_ERROR;                                                       \
@@ -54,7 +54,7 @@
 } while(0)
 
 #define _DR(slot) do {                                                          \
-    if (dif_nodes(tree, R(node), (slot)) == DIF_ERROR)                          \
+    if (dif_nodes(tree, R(node), (slot), variable, tex) == DIF_ERROR)           \
     {                                                                           \
         node_destroy(tree, diffed_node);                                        \
         return DIF_ERROR;                                                       \
