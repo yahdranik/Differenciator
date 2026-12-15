@@ -328,13 +328,13 @@ const char* get_diff_step_comment(node_t* node)
     }
 }
 
-void print_latex_diff_step(tree_t* tree, node_t* original, node_t* derivative, const char* variable, FILE* tex)
+void print_latex_diff_step(tree_t* tree, node_t* original, node_t* der, const char* variable, FILE* tex)
 {
     node_t* original_copy = NULL;
     node_t* derivative_copy = NULL;
 
     copy_node(tree, original, &original_copy);
-    copy_node(tree, derivative, &derivative_copy);
+    copy_node(tree, der, &derivative_copy);
 
     simplify_nodes(tree, &derivative_copy);
 
@@ -355,22 +355,22 @@ void print_latex_diff_step(tree_t* tree, node_t* original, node_t* derivative, c
 void print_tangent(FILE* tex, tree_t* tree, const char* variable, double point)
 {
     double function_value   = calculate_node(tree->root, variable, point);
-    double derivative_value = calculate_derivative(tree, variable, point);
+    double der_value = calculate_derivative(tree, variable, point);
 
-    if (!isfinite(function_value) || !isfinite(derivative_value))
+    if (!isfinite(function_value) || !isfinite(der_value))
     {
         fprintf(tex, "Функция или её производная не определены в точке $%s = %lg$.\n", variable, point);
         return;
     }
 
-    double tangent_b = function_value - derivative_value * point;
+    double tangent_b = function_value - der_value * point;
 
     fprintf(tex, "Точка касания: $a = %lg$.\n"
                  "Уравнение касательной $y = f(a) + f'(a)(%s - a)$:\n"
                  "\\[\ny = %lg %s %lg\\cdot(%s %s %lg)\n\\]\n"
                  "В виде $y = kx + b$:\n"
                  "\\[\ny = %lg\\cdot %s %s %lg\n\\]\n", point, variable,
-            function_value, (derivative_value >= 0) ? "+" : "-", fabs(derivative_value),
+            function_value, (der_value >= 0) ? "+" : "-", fabs(der_value),
             variable, (point >= 0) ? "-" : "+", fabs(point),
-            derivative_value, variable, (tangent_b >= 0) ? "+" : "-", fabs(tangent_b));
+            der_value, variable, (tangent_b >= 0) ? "+" : "-", fabs(tangent_b));
 }

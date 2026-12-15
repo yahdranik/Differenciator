@@ -8,5 +8,5 @@ set yrange [-50:50]
 set grid
 f(x) = sin(x**2.0) + (3.0*x**3.0 - 2.0*x + 5.0) / (x**2.0 + 1.0)
 plot f(x) with lines lw 2 lc rgb "#9900ad" title "f(x)", \
-     1.58060461173628*x + 2.26086637307162 with lines lw 2 lc rgb "#008000" title "касательная в точке 1"
+     -2.36678157130806*x + 15.5124631991659 with lines lw 2 lc rgb "#008000" title "касательная в точке 3"
 set output

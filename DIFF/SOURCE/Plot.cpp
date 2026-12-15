@@ -6,18 +6,14 @@
 #include <math.h>
 #include <stdlib.h>
 
-const char* const gnuplot_func_names[] = {
-    "", "", "", "", "", "", "log", "sin",
-    "cos", "tan", "", "asin", "acos",
-    "atan", "", "exp", "sinh", "cosh", "tanh"
-};
+const char* const gnuplot_func_names[] = { "", "", "", "", "", "", "log", "sin",
+                                           "cos", "tan", "", "asin", "acos",
+                                           "atan", "", "exp", "sinh", "cosh", "tanh" };
 
 double calculate_node(node_t* node, const char* variable, double point)
 {
     if (node == NULL) return NAN;
-
     if (node->type == NODE_NUM) return node->value.num;
-
     if (node->type == NODE_VAR)
     {
         return (strcmp(node->value.str, variable) == 0) ? point : NAN;
@@ -91,8 +87,7 @@ tree_error_t print_plot(tree_t* tree, const char* variable, double point)
     if (isfinite(function_value) && isfinite(derivative_value))
     {
         fprintf(plot, ", \\\n     %.15g*x + %.15g with lines lw 2 lc rgb \"#008000\" "
-                      "title \"касательная в точке %.5g\"",
-                derivative_value, function_value - derivative_value * point, point);
+                      "title \"касательная в точке %.5g\"", derivative_value, function_value - derivative_value * point, point);
     }
 
     fprintf(plot, "\nset output\n");
@@ -107,7 +102,6 @@ tree_error_t print_plot(tree_t* tree, const char* variable, double point)
     return TREE_SUCCESS;
 }
 
-// В gnuplot (в отличие от LaTeX) дробь и степень сами не группируют, поэтому свои скобки
 bool need_plot_brackets(node_t* node)
 {
     if (node->parent == NULL) return false;
@@ -128,7 +122,6 @@ bool need_plot_brackets(node_t* node)
     return priority == parent_priority && (parent->right == node || parent->value.oper == NODE_DEG);
 }
 
-// Целые пишем как 2.0, иначе gnuplot делит нацело: 1/2 = 0
 void print_plot_number(FILE* plot, double value)
 {
     if (value == floor(value) && fabs(value) < 1e15)

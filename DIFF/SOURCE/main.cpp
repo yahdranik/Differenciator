@@ -26,9 +26,6 @@ int main(void)
         printf("Reading from file failed\n");
         return -1;
     }
-
-    buffer[strcspn(buffer, "\r\n")] = '\0';
-
     char* pointer = buffer;
     tree.root = General(&tree, &pointer);
 
@@ -45,7 +42,7 @@ int main(void)
     char variable[MAX_LEN_STR] = {};
     double point = 0;
 
-    printf("Enter variable and tangent point (for example: x 3): ");
+    printf("Enter variable and point (for example: x 3): ");
 
     if (scanf("%255s %lf", variable, &point) != 2)
     {
